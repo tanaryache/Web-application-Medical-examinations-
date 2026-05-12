@@ -1,0 +1,2147 @@
+:root {
+  --bg: #c3cfe2;
+  --surface: #ffffff;
+  --appBg: linear-gradient(180deg, #c3cfe2 0%, #7da4ff 100%);
+
+  --text: #0f161e;
+  --muted: #595959;
+  --border: #595959;
+
+  --accent: #1f8505;
+  --onAccent: #ffffff;
+
+  --hover: #e0e7ff;
+  --pressed: #7da4ff;
+
+  --scroll: #c3cfe2;
+
+  --shadowCard: 0 217px 61px rgba(0, 0, 0, 0),
+    0 139px 56px rgba(0, 0, 0, 0.02), 0 78px 47px rgba(0, 0, 0, 0.08),
+    0 35px 35px rgba(0, 0, 0, 0.13), 0 9px 19px rgba(0, 0, 0, 0.15);
+
+  --radiusCard: 20px;
+  --radiusField: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--appBg);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.page {
+  min-height: 100%;
+  padding: 24px;
+}
+
+.dashboardScreen {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  /* компенсируем padding у .page, чтобы отступы слева/справа совпадали с макетом */
+  margin: -24px;
+}
+
+.auth {
+  min-height: calc(100vh - 48px);
+  display: grid;
+  place-items: center;
+}
+
+.isHidden {
+  display: none !important;
+}
+
+.dashboard {
+  width: 1920px;
+  max-width: 100%;
+  height: 100vh;
+  max-height: none;
+  position: relative;
+  background: transparent;
+}
+
+.topbar {
+  display: flex;
+  width: 1840px;
+  padding: 10px;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+
+  position: absolute;
+  left: 40px;
+  top: 30px;
+
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 96px 27px rgba(0, 0, 0, 0),
+    0 61px 25px rgba(0, 0, 0, 0.01), 0 35px 21px rgba(0, 0, 0, 0.03),
+    0 15px 15px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.topbarLogo {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.topbarInner {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.topbarLogo img {
+  width: 39px;
+  height: 64px;
+}
+
+.topbarMenu {
+  display: flex;
+  height: 48px;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  align-self: stretch;
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.topbarMenuInner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbarItem {
+  color: var(--Primary, #0f161e);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 24px;
+  background: transparent;
+  border: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbarCaret {
+  width: 24px;
+  height: 24px;
+  color: #0f161e;
+  flex-shrink: 0;
+}
+
+/* «Словари»: стрелка вверх при открытом списке */
+#topbarDictionariesBtn .topbarCaret {
+  transition: transform 0.2s ease;
+}
+
+#topbarDictionariesBtn[aria-expanded='true'] .topbarCaret {
+  transform: rotate(180deg);
+}
+
+.topbarDictDropdown {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+
+  position: absolute;
+  right: 557px;
+  top: 71px;
+
+  border-radius: 20px;
+  background: var(--Basic-White, #fff);
+  box-shadow: 0 193px 54px 0 rgba(0, 0, 0, 0.00),
+    0 123px 49px 0 rgba(0, 0, 0, 0.02), 0 69px 42px 0 rgba(0, 0, 0, 0.08),
+    0 31px 31px 0 rgba(0, 0, 0, 0.13), 0 8px 17px 0 rgba(0, 0, 0, 0.15);
+
+  z-index: 2500;
+  overflow: hidden;
+}
+
+.topbarDictMenu {
+  display: flex;
+  width: 309px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.topbarDictRow {
+  display: flex;
+  height: 28px;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+}
+
+.topbarDictRow--preTypes {
+  padding-left: 46px;
+  padding-right: 30px;
+  gap: 10px;
+}
+
+.topbarDictRow--postTypes {
+  padding: 0 12px;
+  gap: 10px;
+}
+
+.topbarDictRowIcon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.topbarDictDivider {
+  width: 100%;
+  height: 1px;
+  background: #c3cfe2;
+}
+
+.topbarDictRow:hover {
+  background: var(--hover, #e0e7ff);
+}
+
+.topbarDictRow span {
+  color: var(--, #0f161e);
+  font-family: Manrope;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.topbarItem:hover {
+  background: var(--hover);
+}
+
+.topbarLogout {
+  font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid rgba(15, 22, 30, 0.18);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.workspace {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.sidebar {
+  position: absolute;
+  left: 40px;
+  bottom: 0;
+  /* topbar: top 30px + меню 48px + padding 10px*2 + зазор 17px */
+  top: calc(30px + 48px + 20px + 17px);
+  min-height: 0;
+}
+
+.sidebarCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background: var(--surface);
+  border-radius: 20px;
+  width: 290px;
+  height: 100%;
+  padding: 15px;
+  background: #fff;
+  box-shadow: 143px 0 40px 0 rgba(0, 0, 0, 0),
+    91px 0 37px 0 rgba(0, 0, 0, 0.01), 51px 0 31px 0 rgba(0, 0, 0, 0.03),
+    23px 0 23px 0 rgba(0, 0, 0, 0.04), 6px 0 13px 0 rgba(0, 0, 0, 0.05);
+  gap: 0;
+  padding-bottom: 15px;
+}
+
+.sidebarCatalogContainer {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+  align-self: stretch;
+  margin-top: 0;
+  position: relative;
+}
+
+.sidebarNavItem.sidebarCatalogBtn {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  padding: 10px 12px;
+  align-items: center;
+  column-gap: 10px;
+  align-self: stretch;
+  border-radius: 10px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.sidebarNavItem.sidebarCatalogBtn .sidebarNavIcon {
+  width: auto;
+  height: auto;
+  display: grid;
+  place-items: center;
+}
+
+.sidebarNavItem.sidebarCatalogBtn .sidebarNavIcon img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Стрелка справа: вниз закрыто, вверх при открытом каталоге */
+.sidebarNavItem.sidebarCatalogBtn .sidebarNavCaret {
+  transition: transform 0.2s ease;
+}
+
+.sidebarNavItem.sidebarCatalogBtn[aria-expanded='true'] .sidebarNavCaret {
+  transform: rotate(180deg);
+}
+
+.sidebarCatalogDropdown {
+  position: static;
+  margin-top: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: none;
+  /* 17px до первой строки каталога — через gap у .sidebarCatalogContainer */
+  padding: 0 0 10px;
+  display: none;
+}
+
+.sidebarCatalogDropdown.isOpen {
+  display: block;
+}
+
+.sidebarCatalogRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 24px 20px 24px 1fr;
+  column-gap: 4px;
+  align-items: center;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.sidebarCatalogRow:hover {
+  background: var(--hover);
+}
+
+.sidebarCatalogMiniCaret {
+  width: 24px;
+  height: 24px;
+  grid-column: 1;
+}
+
+.sidebarCatalogRowIcon {
+  width: 24px;
+  height: 24px;
+  grid-column: 3;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.tableRowContextMenu {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+
+  position: fixed;
+  left: 545px;
+  top: 198px;
+
+  border-radius: 20px;
+  background: var(--Basic-White, #FFF);
+  box-shadow: 0 193px 54px 0 rgba(0, 0, 0, 0.00),
+    0 123px 49px 0 rgba(0, 0, 0, 0.02), 0 69px 42px 0 rgba(0, 0, 0, 0.08),
+    0 31px 31px 0 rgba(0, 0, 0, 0.13), 0 8px 17px 0 rgba(0, 0, 0, 0.15);
+
+  z-index: 4000;
+  display: none;
+  min-width: 240px;
+  max-width: 280px;
+  overflow: hidden;
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+}
+
+.tableRowContextMenu.isOpen {
+  display: block;
+}
+
+.tableRowContextMenuItem {
+  width: 100%;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  padding: 16px 12px;
+  background: transparent;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  color: var(--text, #0f161e);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+/* Отступ между левой иконкой и текстом (5px).
+   Для пунктов со стрелкой справа и для пунктов без левой иконки не меняем. */
+.tableRowContextMenuItem:not(.tableRowContextMenuItem--hasArrow):not(
+    .tableRowContextMenuItem--noIcon
+  ) {
+  gap: 5px;
+}
+
+/* Кнопки, где есть левая иконка: задаем общий контейнер */
+.tableRowContextMenuItem:not(.tableRowContextMenuItem--noIcon) {
+  padding: 10px;
+  gap: 10px;
+}
+
+.tableRowContextMenuItem:not(.tableRowContextMenuItem--noIcon) span {
+  line-height: 16px;
+}
+
+/* Ховер по пунктам модального меню */
+.tableRowContextMenuItem:hover {
+  background: var(--hover);
+}
+
+/* (no primary state) */
+
+.tableRowContextMenuItem img {
+  width: 20px;
+  height: 20px;
+}
+
+.tableRowContextMenuDivider {
+  height: 1px;
+  background: #c3cfe2;
+  margin: 8px 0 8px 12px;
+  width: calc(100% - 12px);
+}
+
+.tableRowContextMenuItem span {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  line-height: 20px;
+}
+
+/* Пункты без левой иконки (после линии) — выравниваем текст как у пунктов выше */
+.tableRowContextMenuItem--noIcon span {
+  margin-left: 25px;
+}
+
+.tableRowContextMenuItem--hasIcon img {
+  width: 20px;
+  height: 20px;
+}
+
+.tableRowContextMenuItem.tableRowContextMenuItem--hasArrow {
+  justify-content: space-between;
+}
+
+.tableRowContextMenuItem--hasArrow img {
+  width: 16px;
+  height: 16px;
+}
+
+.sidebarCatalogRow .chk {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.sidebarCatalogRowText {
+  grid-column: 4;
+  color: var(--text, #0f161e);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.sidebarCatalogSub {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 17px; /* уровень вложенности */
+}
+
+.sidebarCatalogSub.isOpen {
+  display: flex;
+}
+
+.sidebarCatalogMiniCaret {
+  transition: transform 150ms ease;
+  transform-origin: center;
+}
+
+.sidebarCatalogMiniCaret--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebarCatalogRow[aria-expanded='true'] .sidebarCatalogMiniCaret {
+  transform: rotate(180deg);
+}
+
+.sidebarCatalogSub--lvl3 {
+  padding-left: 17px; /* дополнительный отступ для 3-го уровня */
+}
+
+.sidebarNavItem {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  column-gap: 10px;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sidebarNavItem.sidebarUserBtn {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  column-gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  align-self: stretch;
+  border-radius: 10px;
+  width: 100%;
+  height: 100%;
+}
+
+.sidebarUserExitIcon {
+  display: grid;
+  place-items: center;
+}
+
+.sidebarUserExitIcon img {
+  width: 16px;
+  height: 16px;
+}
+
+.sidebarUserContainer {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+  align-self: stretch;
+  width: 100%;
+  height: 60px;
+  width: 260px;
+}
+
+.sidebarNavCaret {
+  width: 24px;
+  height: 24px;
+}
+
+.sidebarNavItem:hover {
+  background: var(--hover);
+}
+
+.sidebarNavIcon {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+
+.sidebarNavIcon img {
+  width: 16px;
+  height: 16px;
+}
+
+.sidebarNavText {
+  color: var(--text);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.sidebarDictHomeBtn {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  padding: 10px 12px;
+  align-items: center;
+  column-gap: 10px;
+  align-self: stretch;
+  border-radius: 10px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.sidebarBottom {
+  display: grid;
+  gap: 0px;
+  margin-top: auto; /* прижимает нижние пункты к низу сайдбара */
+}
+
+.sidebarSettingsContainer {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+  align-self: stretch;
+  width: 260px;
+  height: 60px;
+}
+
+.sidebarDictNavContainer {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+  align-self: stretch;
+  width: 260px;
+}
+
+.sidebarSettingsBtn {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  padding: 10px 12px;
+  align-items: center;
+  column-gap: 10px;
+  align-self: stretch;
+  border-radius: 10px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  height: 100%;
+}
+
+.content {
+  width: 100%;
+}
+
+.contentCard {
+  background: var(--surface);
+  border-radius: 10px;
+  box-shadow: var(--shadowCard);
+  padding: 18px 18px 22px;
+}
+
+.tablesCard {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+
+  /* Тянется по высоте вместе с окном: как у .sidebar (top + bottom), без фикс. height */
+  position: absolute;
+  top: calc(30px + 48px + 20px + 17px); /* сверху от хедера 17px */
+  right: 40px;
+  bottom: 0;
+  /* слева: сайдбар 290px + отступ от него 20px */
+  left: calc(40px + 290px + 20px);
+  width: auto;
+  min-height: 0;
+
+  border-radius: 20px;
+  background: var(--Basic-White, #fff);
+  box-shadow: 0 193px 54px 0 rgba(0, 0, 0, 0.00),
+    0 123px 49px 0 rgba(0, 0, 0, 0.02), 0 69px 42px 0 rgba(0, 0, 0, 0.08),
+    0 31px 31px 0 rgba(0, 0, 0, 0.13), 0 8px 17px 0 rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* Три таблицы: сгруппированы сверху карточки, промежуток только между блоками */
+.tablesCardInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  padding: 16px 12px 12px;
+  box-sizing: border-box;
+  gap: 12px;
+}
+
+.tableBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1416px;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+/* Таблица "(ЕК)Типы медосмотра" использует базовые стили таблиц */
+
+.tableTitle {
+  margin: 0 0 6px;
+  display: flex;
+  padding: 4px 8px;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.tableVolumeBadge {
+  margin-left: 0;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: var(--scroll, #c3cfe2);
+  color: var(--text, #0f161e);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.tableActionBadge {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #dbe6f7;
+  color: var(--text, #0f161e);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tableActionBadge:hover {
+  background: #c9d9f3;
+}
+
+/* Обёртка без скругления — радиус только у самой таблицы (.gridTable). */
+.tableWrap {
+  width: 100%;
+  overflow: visible;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.tableScroll {
+  width: 100%;
+  max-height: min(220px, 28vh);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  box-sizing: border-box;
+}
+
+/* Цвет скроллбаров таблиц: #1F8505 */
+.tableScroll {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #c3cfe2 #ffffff;
+}
+
+.tableScroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tableScroll::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+.tableScroll::-webkit-scrollbar-thumb {
+  background: #c3cfe2;
+  border-radius: 999px;
+}
+
+/* Для 1-й таблицы: горизонтальный скролл, вертикальный скрываем */
+.tablesCardInner > .tableBlock:nth-child(1) .tableScroll {
+  overflow-x: scroll;
+  overflow-y: auto;
+}
+
+/* Принудительно расширяем таблицу 1, чтобы она гарантированно переполнялась по ширине */
+.tablesCardInner > .tableBlock:nth-child(1) .gridTable {
+  min-width: 1600px;
+}
+
+/* Скругление у самой таблицы: separate + 0, иначе border-radius у table не работает */
+.gridTable {
+  width: 100%;
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  margin: 0;
+  overflow: hidden;
+  table-layout: fixed; /* не расширяем колонки от длинного текста */
+}
+
+/* Сетка без двойных линий при border-spacing: 0 */
+.gridTable th,
+.gridTable td {
+  /* линии между строками/столбцами = цвет основного текста */
+  border-right: 1px solid var(--text, #0f161e);
+  border-bottom: 1px solid var(--text, #0f161e);
+  border-top: none;
+  border-left: none;
+  color: var(--text, #0f161e);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 10px 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gridTable th:first-child,
+.gridTable td:first-child {
+  border-left: 1px solid var(--text, #0f161e);
+}
+
+.gridTable thead tr:first-child th {
+  border-top: 1px solid var(--text, #0f161e);
+}
+
+/* Углы таблицы 10px (на ячейках — надёжнее, чем только на <table>) */
+.gridTable thead tr:first-child th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.gridTable thead tr:first-child th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.gridTable tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 10px;
+}
+
+.gridTable tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 10px;
+}
+
+/* У ячеек таблицы нельзя ставить display:flex — ломается раскладка строк/столбцов. */
+
+/* Столбец с чекбоксом — по центру (аналог flex + justify/align center) */
+.gridTable th.colCheck,
+.gridTable tbody td:first-child {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Обычные ячейки — слева, по верху (аналог align-items: flex-start) */
+.gridTable thead th:not(.colCheck) {
+  text-align: left;
+  vertical-align: middle;
+}
+
+.gridTable tbody td:not(:first-child) {
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* Подсветка всей строки при выборе (по checkbox в строке) */
+.gridTable tbody tr.isSelected td {
+  background: var(--hover) !important;
+}
+
+/* Подсветка только той ячейки, на которую наведен курсор */
+.gridTable tbody td:hover {
+  background: var(--hover) !important;
+}
+
+/* Заголовки столбцов: Body/text-xs/font-semibold */
+.gridTable thead th {
+  color: var(--text, #0f161e);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 16px;
+  background: var(--scroll, #c3cfe2);
+}
+
+.colCheck {
+  width: 36px;
+  min-width: 36px;
+}
+
+/* Главная страница: ячейка чекбокса в таблицах 42x36 */
+.tablesCardInner
+  > .tableBlock:not(#typesDictTableBlock):not(#vaccineKindsDictTableBlock):not(#reasonsDictTableBlock):not(#positionsDictTableBlock)
+  .gridTable
+  th.colCheck,
+.tablesCardInner
+  > .tableBlock:not(#typesDictTableBlock):not(#vaccineKindsDictTableBlock):not(#reasonsDictTableBlock):not(#positionsDictTableBlock)
+  .gridTable
+  tbody
+  td:first-child {
+  width: 42px;
+  min-width: 42px;
+}
+
+#typesDictTableBlock .gridTable th.colCheck,
+#typesDictTableBlock .gridTable tbody td:first-child {
+  width: 42px;
+  min-width: 42px;
+}
+
+#vaccineKindsDictTableBlock .gridTable th.colCheck,
+#vaccineKindsDictTableBlock .gridTable tbody td:first-child {
+  width: 42px;
+  min-width: 42px;
+}
+
+#reasonsDictTableBlock .gridTable th.colCheck,
+#reasonsDictTableBlock .gridTable tbody td:first-child {
+  width: 42px;
+  min-width: 42px;
+}
+
+#positionsDictTableBlock .gridTable th.colCheck,
+#positionsDictTableBlock .gridTable tbody td:first-child {
+  width: 42px;
+  min-width: 42px;
+}
+
+#typesDictTableBlock .tableScroll {
+  max-height: none;
+  overflow-y: hidden;
+}
+
+#vaccineKindsDictTableBlock .tableScroll {
+  max-height: none;
+  overflow-y: hidden;
+}
+
+#reasonsDictTableBlock .tableScroll {
+  max-height: none;
+  overflow-y: hidden;
+}
+
+#positionsDictTableBlock .tableScroll {
+  max-height: none;
+  overflow-y: hidden;
+}
+
+/* Кастомные чекбоксы в таблице */
+.chk {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.chkInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.chkIcon {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.chkOn {
+  display: none;
+}
+
+.chkInput:checked ~ .chkOff {
+  display: none;
+}
+
+.chkInput:checked ~ .chkOn {
+  display: block;
+}
+
+.authCard {
+  width: 370px;
+  max-width: calc(100vw - 48px);
+  height: 508px;
+  background: var(--surface);
+  border-radius: var(--radiusCard);
+  box-shadow: var(--shadowCard);
+  padding: 16px 10px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  flex-shrink: 0;
+}
+
+.authHeader {
+  display: flex;
+  height: 176px;
+  padding: 10px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.authLogo {
+  display: grid;
+  place-items: center;
+}
+
+.authLogo img {
+  width: 39px;
+  height: 64px;
+}
+
+.authTitle {
+  margin: 0;
+  text-align: center;
+  font-weight: 600; /* Manrope semibold */
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  align-items: center;
+}
+
+.authFields {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 310px;
+  gap: 20px;
+}
+
+.authFormError {
+  margin: -30px 0 0;
+  padding: 0 10px;
+  width: 100%;
+  max-width: 310px;
+  text-align: center;
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  color: #b42318;
+}
+
+.authActions {
+  display: flex;
+  padding: 10px 10px 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 330px;
+}
+
+.authUnderBtn {
+  width: 100%;
+  text-align: center;
+  color: #595959;
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  column-gap: 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radiusField);
+  padding: 10px 16px;
+  background: transparent;
+  width: 100%;
+}
+
+.field:focus-within {
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px rgba(15, 22, 30, 0.08);
+}
+
+.fieldIcon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.fieldIcon img {
+  width: 20px;
+  height: 20px;
+}
+
+.fieldInput {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 20px;
+  height: 20px;
+  font-weight: 400; /* Manrope regular */
+}
+
+.fieldInput::placeholder {
+  color: var(--muted);
+}
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  height: 44px;
+  padding: 10px 16px;
+  font-family: "Inter", "Manrope", system-ui, -apple-system, Segoe UI, Roboto,
+    Arial, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btnPrimary {
+  margin-top: 6px;
+  background: var(--accent);
+  color: var(--onAccent);
+  width: 100%;
+  flex: 1 0 0;
+}
+
+.btnPrimary:hover {
+  filter: brightness(1.03);
+}
+
+.btnPrimary:active {
+  background: var(--pressed);
+}
+
+.btnPrimary:focus-visible {
+  outline: 2px solid rgba(15, 22, 30, 0.35);
+  outline-offset: 2px;
+}
+
+/* =========================
+   Модальное окно: Отбор
+   ========================= */
+.selectionModal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: block;
+  padding: 0;
+}
+
+.selectionModalCard {
+  display: flex;
+  width: 538px;
+  height: 613px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(calc(-50% + 125px), calc(-50% + 50px));
+
+  border-radius: 20px;
+  background: var(--Basic-White, #FFF);
+  box-shadow: 0 193px 54px 0 rgba(0, 0, 0, 0.00),
+    0 123px 49px 0 rgba(0, 0, 0, 0.02), 0 69px 42px 0 rgba(0, 0, 0, 0.08),
+    0 31px 31px 0 rgba(0, 0, 0, 0.13), 0 8px 17px 0 rgba(0, 0, 0, 0.15);
+
+  overflow: hidden;
+}
+
+/* "Отбор по колонке" — окно меньше, подстраиваем высоту под контент */
+#selectionColumnModal .selectionModalCard {
+  width: 538px;
+  height: auto;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+#selectionColumnModal .selectionModalBody {
+  flex: 0 0 auto;
+}
+
+#selectionColumnModal .selectionModalFooter {
+  margin-top: 0;
+}
+
+#selectionColumnModal .selectionModalHeader {
+  flex-shrink: 0;
+}
+
+/* "Параметры процедуры" — такой же компактный размер */
+#procedureParamsModal .selectionModalCard {
+  height: auto;
+}
+
+/* "История прохождения: Добавить" — такой же компактный формат */
+#historyAddModal .selectionModalCard {
+  height: auto;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+#mainSettingsModal .selectionModalCard {
+  width: 620px;
+  height: 645px;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+#mainSettingsModal .selectionModalBody {
+  padding: 10px 20px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+
+#mainSettingsModal .selectionModalFooter {
+  margin-top: auto;
+}
+
+.mainSettingsInner {
+  display: flex;
+  width: 580px;
+  padding: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  align-self: stretch;
+}
+
+.mainSettingsSectionTitle {
+  margin: 0;
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #0f161e;
+}
+
+.mainSettingsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  align-self: stretch;
+}
+
+.mainSettingsLabel {
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: #0f161e;
+  white-space: nowrap;
+}
+
+.mainSettingsRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: 14px;
+}
+
+.mainSettingsCheckList {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+}
+
+.mainSettingsCheckRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  align-items: center;
+  align-self: stretch;
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: #0f161e;
+}
+
+.mainSettingsCheck {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  order: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid #0f161e;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#mainSettingsModal .selectionSelectWrap {
+  width: 320px;
+  height: 28px;
+}
+
+.mainSettingsCheck:checked {
+  background: #1f8505;
+  border-color: #1f8505;
+}
+
+/* Галочка — SVG; inset + margin:auto выравнивает по padding-box без сдвига от % */
+.mainSettingsCheck:checked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 15px;
+  height: 15px;
+  margin: auto;
+  box-sizing: border-box;
+  display: block;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%2016%2016' fill='none'%3E%3Cpath d='M3.5%208.2%206.8%2011.5%2012.5%204.5' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 15px 15px no-repeat;
+  border: none;
+  pointer-events: none;
+}
+
+.mainSettingsCheckRow span {
+  order: 0;
+  color: var(--, #0f161e);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+#mainSettingsModal .selectionNativeSelect {
+  color: var(--Text-secondary, #595959);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+/* Заголовок: текст + бейдж «Добавление» без двоеточия */
+#typesAddModal .selectionModalTitle {
+  gap: 6px;
+}
+
+/* Модалка добавления (типы / вакцинация / словари) */
+#typesAddModal {
+  z-index: 2600;
+}
+
+#typesAddModal .selectionModalCard {
+  width: 538px;
+  height: auto;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-radius: 20px;
+  box-shadow: 0 193px 54px 0 rgba(0, 0, 0, 0),
+    0 123px 49px 0 rgba(0, 0, 0, 0.02), 0 69px 42px 0 rgba(0, 0, 0, 0.08),
+    0 31px 31px 0 rgba(0, 0, 0, 0.13), 0 8px 17px 0 rgba(0, 0, 0, 0.15);
+}
+
+#typesAddModal .selectionModalBody {
+  display: flex;
+  padding: 15px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+}
+
+#typesAddModal #typesAddForm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#typesAddModal .selectionColumnField {
+  width: 100%;
+  gap: 5px;
+}
+
+#typesAddModal .selectionInput {
+  width: 508px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 14px;
+}
+
+#typesAddModal .selectionTextareaWrap--full {
+  width: 508px;
+  height: 80px;
+  min-height: 80px;
+}
+
+/* "История прохождения" (таблица 3): расширенное добавление */
+#historyAdd3Modal .selectionModalCard {
+  width: 538px;
+  height: 495px;
+  justify-content: flex-start;
+  align-items: stretch;
+  border-radius: 20px;
+  box-shadow: 0 193px 54px 0 rgba(0, 0, 0, 0),
+    0 123px 49px 0 rgba(0, 0, 0, 0.02), 0 69px 42px 0 rgba(0, 0, 0, 0.08),
+    0 31px 31px 0 rgba(0, 0, 0, 0.13), 0 8px 17px 0 rgba(0, 0, 0, 0.15);
+}
+
+#historyAdd3Modal .selectionModalBody {
+  flex: 1 1 auto;
+  padding: 10px 22px 10px;
+}
+
+#historyAdd3Modal .selectionModalFooter {
+  margin-top: auto;
+}
+
+.selectionTextareaWrap {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  padding: 10px 14px;
+  box-sizing: border-box;
+}
+
+.selectionTextareaWrap--full {
+  width: 100%;
+  min-height: 68px;
+  align-self: stretch;
+}
+
+/* Большие плейсхолдеры в модалке "Добавление" таблицы 3 */
+#historyAdd3Modal .selectionTextareaWrap--full {
+  width: 320px;
+  height: 80px;
+  min-height: 80px;
+  align-self: stretch;
+}
+
+.selectionTextareaWrap--full .selectionNativeTextarea {
+  height: 100%;
+}
+
+.selectionNativeTextarea {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  resize: none;
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text);
+}
+
+.selectionNativeTextarea::placeholder {
+  color: var(--Text-secondary, #595959);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Словарь типов медосмотра */
+#historyTypeDictModal .selectionModalCard {
+  width: 774px;
+  height: auto;
+  justify-content: flex-start;
+  align-items: flex-start;
+  border-radius: 20px;
+  box-shadow: 0 193px 54px 0 rgba(0, 0, 0, 0),
+    0 123px 49px 0 rgba(0, 0, 0, 0.02), 0 69px 42px 0 rgba(0, 0, 0, 0.08),
+    0 31px 31px 0 rgba(0, 0, 0, 0.13), 0 8px 17px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Словарь причин — фиксированная высота карточки; таблица прокручивается по вертикали */
+#procedureReasonDictModal .selectionModalCard {
+  width: 775px;
+  height: min(429px, 90vh);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  border-radius: 20px;
+  box-shadow: 0 193px 54px 0 rgba(0, 0, 0, 0),
+    0 123px 49px 0 rgba(0, 0, 0, 0.02), 0 69px 42px 0 rgba(0, 0, 0, 0.08),
+    0 31px 31px 0 rgba(0, 0, 0, 0.13), 0 8px 17px 0 rgba(0, 0, 0, 0.15);
+}
+
+#procedureReasonDictModal .selectionModalHeader {
+  flex-shrink: 0;
+}
+
+#procedureReasonDictModal .selectionModalBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 22px 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#procedureReasonDictModal .reasonDictTableWrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+#procedureReasonDictModal .reasonDictTableScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  max-height: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #c3cfe2 #ffffff;
+  padding-bottom: 4px;
+}
+
+#procedureReasonDictModal .reasonDictTable {
+  min-width: 0;
+  width: 100%;
+}
+
+#procedureReasonDictModal .reasonDictTable td:nth-child(3),
+#procedureReasonDictModal .reasonDictTable th:nth-child(3) {
+  word-break: break-word;
+}
+
+#procedureReasonDictModal .selectionModalFooter {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+.selectionModalHeader {
+  display: flex;
+  height: 52px;
+  padding: 16px 16px 16px 20px;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+
+  border-radius: 8px 8px 0 0;
+  border-bottom: 1px solid #C3CFE2;
+  background: var(--Basic-White, #FFF);
+}
+
+.selectionModalTitle {
+  font-weight: 600;
+  font-family: Manrope;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--, #0F161E);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selectionModalCloseBtn {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--, #0F161E);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 0;
+  line-height: 0;
+}
+
+.selectionModalCloseIcon {
+  width: 20px;
+  height: 20px;
+}
+
+/* "Отбор по колонке": центруем именно относительно карточки таблицы (а не окна) */
+#selectionColumnModal {
+  padding: 0;
+}
+
+/* (ЕК)Виды прививок (словарь), словарь должностей в отборе */
+#historyVaccineKindDictModal .selectionModalCard,
+#selectionPositionDictModal .selectionModalCard {
+  width: 775px;
+  height: 429px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  border-radius: 20px;
+  box-shadow: 0 193px 54px 0 rgba(0, 0, 0, 0.0),
+    0 123px 49px 0 rgba(0, 0, 0, 0.02), 0 69px 42px 0 rgba(0, 0, 0, 0.08),
+    0 31px 31px 0 rgba(0, 0, 0, 0.13), 0 8px 17px 0 rgba(0, 0, 0, 0.15);
+}
+
+#historyVaccineKindDictModal .selectionModalBody,
+#selectionPositionDictModal .selectionModalBody {
+  padding: 0 22px 0;
+  flex: 1 1 auto;
+}
+
+#historyVaccineKindDictModal .historyTypeDictLayout,
+#selectionPositionDictModal .historyTypeDictLayout {
+  width: 100%;
+  gap: 0;
+}
+
+#historyVaccineKindDictModal .historyTypeDictTablePane,
+#selectionPositionDictModal .historyTypeDictTablePane {
+  width: 100%;
+  border-left: 0;
+  padding-left: 0;
+}
+
+#historyVaccineKindDictModal .selectionModalFooter,
+#selectionPositionDictModal .selectionModalFooter {
+  margin-top: auto;
+}
+
+#historyVaccineKindDictModal .reasonDictTableWrap,
+#selectionPositionDictModal .reasonDictTableWrap {
+  width: 100%;
+  height: 298px;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+#historyVaccineKindDictModal .reasonDictTableScroll,
+#selectionPositionDictModal .reasonDictTableScroll {
+  width: 100%;
+  height: 298px;
+  overflow-x: auto;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #c3cfe2 #ffffff;
+  padding-bottom: 1px;
+}
+
+#historyVaccineKindDictModal .reasonDictTable,
+#selectionPositionDictModal .reasonDictTable {
+  min-width: 620px;
+}
+
+.selectionModalBody {
+  padding: 10px 22px 10px;
+  width: 100%;
+  align-self: stretch;
+}
+
+.selectionModalGrid {
+  display: grid;
+  grid-template-columns: 155px 321px;
+  column-gap: 18px;
+  row-gap: 10px;
+  align-items: center;
+}
+
+.selectionLabel {
+  font-family: Manrope;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--, #0F161E);
+  font-weight: 400;
+}
+
+.selectionInput {
+  width: 321px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+}
+
+.selectionInput--full {
+  width: 100%;
+}
+
+.selectionInputActionBtn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.selectionColumnField {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.selectionColumnPeriodRow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.reasonDictTableWrap {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: #fff;
+  height: 100%;
+}
+
+.reasonDictTableScroll {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+.reasonDictTableScroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.reasonDictTableScroll::-webkit-scrollbar-track {
+  background: #fff;
+}
+
+.reasonDictTableScroll::-webkit-scrollbar-thumb {
+  background: #c3cfe2;
+  border-radius: 999px;
+}
+
+.reasonDictTable {
+  width: 100%;
+  min-width: 860px;
+}
+
+.historyTypeDictLayout {
+  width: 100%;
+  height: 298px;
+  display: flex;
+  gap: 10px;
+  border: 0;
+}
+
+.historyTypeDictCatalog {
+  width: 249px;
+  height: 298px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.historyTypeDictCatalogTitle {
+  color: var(--text, #0f161e);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.historyTypeCatalogRow {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 24px 24px 1fr;
+  align-items: center;
+  column-gap: 4px;
+  color: var(--text, #0f161e);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.historyTypeCatalogRow:hover {
+  background: var(--hover, #e0e7ff);
+}
+
+.historyTypeCatalogRow--root {
+  grid-template-columns: 24px 24px 1fr;
+}
+
+.historyTypeCatalogRow--leaf {
+  margin-left: 17px;
+  grid-template-columns: 20px 24px 1fr;
+}
+
+.historyTypeCatalogRow.isSelected {
+  background: var(--hover, #e0e7ff);
+}
+
+.historyTypeCatalogSub {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 17px;
+}
+
+.historyTypeCatalogRow--root[aria-expanded='true'] .historyTypeCatalogCaret {
+  transform: rotate(180deg);
+}
+
+.historyTypeCatalogCaret {
+  width: 24px;
+  height: 24px;
+}
+
+.historyTypeCatalogFolder {
+  width: 24px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.historyTypeDictTablePane {
+  width: calc(100% - 259px);
+  height: 298px;
+  display: flex;
+  align-items: flex-start;
+  padding: 0;
+  border-left: 1px solid #c3cfe2;
+  padding-left: 10px;
+}
+
+#historyTypeDictModal .reasonDictTableWrap {
+  width: 100%;
+  height: 298px;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+#historyTypeDictModal .reasonDictTableScroll {
+  width: 100%;
+  height: 298px;
+  overflow-x: auto;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #c3cfe2 #ffffff;
+  padding-bottom: 1px;
+}
+
+#historyTypeDictModal .selectionModalBody {
+  padding: 0 22px 0;
+}
+
+#historyTypeDictModal .reasonDictTable {
+  min-width: 620px;
+}
+
+.selectionInput--withIcon {
+  justify-content: space-between;
+}
+
+/* Иконка календаря — кликабельна (открывает нативный date picker в app.js) */
+.selectionInput--withIcon img.selectionInputIcon[src*='Calendar'] {
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Скрытый input[type=date] для программного вызова календаря */
+.appNativeDatePicker {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0.01;
+  border: 0;
+  z-index: 10000;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.selectionInput--withEllipsis {
+  justify-content: space-between;
+  padding-right: 10px;
+}
+
+.selectionNativeInput {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text);
+  height: 16px;
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+}
+
+.selectionNativeInput::placeholder {
+  color: var(--Text-secondary, #595959);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.selectionInputIcon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.selectionSelectWrap {
+  width: 321px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.selectionNativeSelect {
+  width: 100%;
+  height: 28px;
+  border: 0;
+  outline: 0;
+  padding: 0 42px 0 14px;
+  background: transparent;
+  appearance: none;
+  font-family: Manrope;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text);
+  font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+}
+
+.selectionSelectIcon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.selectionModalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 18px 28px 22px 22px;
+  width: 100%;
+  align-items: center;
+  align-self: stretch;
+  border-top: 1px solid #C3CFE2;
+  background: var(--Basic-White, #FFF);
+}
+
+.selectionBtn {
+  width: 96px;
+  height: 36px;
+  border-radius: 10px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Manrope;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  user-select: none;
+  text-align: center;
+}
+
+.selectionBtnCancel {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--, #0F161E);
+}
+
+.selectionBtnOk {
+  border: 0;
+  background: var(--accent);
+  color: var(--Basic-White, #FFF);
+}
+
+.selectionBtnOk:hover {
+  filter: brightness(1.03);
+}
+
+.selectionBtnOk:active {
+  background: var(--pressed);
+}
+

@@ -1,0 +1,409 @@
+================================================================================
+  МЕДОСМОТРЫ — ДОКУМЕНТАЦИЯ ПРИЛОЖЕНИЯ (ФРОНТЕНД)
+================================================================================
+Файл: DOKUMENTATSIYA.txt
+Версия по состоянию проекта: одностраничное SPA без бэкенда (данные в разметке и JS).
+
+--------------------------------------------------------------------------------
+1. НАЗНАЧЕНИЕ
+--------------------------------------------------------------------------------
+Веб-приложение «Медосмотры» для дипломного проекта: интерфейс картотеки медосмотров
+по макету Figma. Сейчас реализованы разметка, стили и клиентская логика (открытие
+модальных окон, переключение «страниц» внутри дашборда, каталоги в сайдбаре, ПКМ-меню,
+заполнение таблиц из JS). Серверной части и сохранения в БД нет — всё работает в
+браузере.
+
+--------------------------------------------------------------------------------
+2. СТРУКТУРА ФАЙЛОВ
+--------------------------------------------------------------------------------
+frontend/
+  index.html      — разметка всех экранов, таблиц, модалок, выпадающих меню
+  styles.css      — глобальные стили, компоненты, модалки, таблицы
+  app.js          — авторизация, навигация, каталоги, модалки, контекстные меню
+  assets/icons/   — SVG-иконки (кнопки, чекбоксы, папки, стрелки и т.д.)
+
+Подключение: в index.html подключаются Google Fonts (Manrope, Inter) и ./styles.css;
+в конце страницы подключается ./app.js.
+
+--------------------------------------------------------------------------------
+3. ЭКРАНЫ ПРИЛОЖЕНИЯ
+--------------------------------------------------------------------------------
+
+3.1. Экран авторизации (#screenAuth)
+  - Форма логин/пароль, кнопка «Войти».
+  - После успешной отправки формы скрывается auth и показывается дашборд
+    (класс isHidden переключается у #screenAuth и #screenDashboard).
+
+3.2. Дашборд (#screenDashboard)
+  Состоит из:
+  - Верхняя панель (topbar): логотип, пункты меню, кнопка «Словари» с выпадающим
+    списком словарных разделов.
+  - Сайдбар: поиск, кнопка «Главная» (видна не на главной карточке таблиц), кнопка
+    «Каталог» с разными выпадающими деревьями в зависимости от режима страницы.
+  - Карточка с таблицами (tablesCard): внутри несколько блоков .tableBlock — либо
+    три основные таблицы, либо одна из «словарных» страниц.
+
+--------------------------------------------------------------------------------
+4. «СТРАНИЦЫ» ВНУТРИ ДАШБОРДА
+--------------------------------------------------------------------------------
+Переключение без роутера: видимость блоков .tableBlock в .tablesCardInner.
+
+  А) Главная (основные таблицы)
+     - Три таблицы: картотека (объём выборки), типы, (ЕК) история прохождения.
+     - Режим каталога сайдбара: data-catalog-mode="main", текст кнопки «Каталог».
+
+  Б) Тип медосмотра / «Типы медосмотров»
+     - Блок #typesDictTableBlock, заголовок таблицы «(ЕК)Типы медосмотра».
+     - Каталог #sidebarCatalogDropdownTypes: (ЕК)Типы медосмотров → Профосмотр,
+       Вакцинация. По чекбоксу листа заполняются строки таблицы (данные в app.js).
+
+  В) Вид прививок
+     - Блок #vaccineKindsDictTableBlock, заголовок «(ЕК)Виды прививок».
+     - Каталог #sidebarCatalogDropdownVaccines: корень (ЕК)Виды прививок.
+
+  Г) Причины непривитости
+     - Блок #reasonsDictTableBlock, заголовок «(ЕК)Причины непривитости».
+     - Каталог #sidebarCatalogDropdownReasons: корень (ЕК)Причины непривитости.
+
+  Д) Должности
+     - Блок #positionsDictTableBlock, заголовок «Должности» (без префикса «(ЕК)»).
+     - Каталог #sidebarCatalogDropdownPositions: корень «Должности»,
+       ключ data-key="positions_root". По чекбоксу — syncPositionsDictGridFromStore (данные из кода
+       или переопределения medosmotr.dictOverrides).
+
+Переход на словарные страницы: из выпадающего меню «Словари» в шапке (data-dict-page:
+typesMed, vaccineKinds, reasons, positions). Кнопка «Главная» в сайдбаре возвращает основные
+три таблицы.
+
+--------------------------------------------------------------------------------
+5. КАТАЛОГ В САЙДБАРЕ
+--------------------------------------------------------------------------------
+- Один физический блок .sidebarCatalogContainer; у кнопки «Каталог» атрибут
+  data-catalog-mode определяет, какой dropdown открывается: основной, типы,
+  виды прививок, причины или должности (positions).
+- Раскрытие вложенных уровней: клик по строке уровня 1/2 (не по чекбоксу) открывает
+  .sidebarCatalogSub.
+- Для страницы типов: одиночный выбор чекбокса в листьях (Профосмотр / Вакцинация)
+  и вызов fillTypesDictTable / clearTypesDictTable.
+- Для страницы должностей: чекбокс у корня каталога — fillPositionsTable / clearPositionsTable.
+
+--------------------------------------------------------------------------------
+6. ТАБЛИЦЫ (.gridTable)
+--------------------------------------------------------------------------------
+- Общий класс для основных и словарных таблиц.
+- table-layout: fixed, border-collapse: separate, border-spacing: 0, скругление
+  углов у таблицы, границы ячеек.
+- Столбец чекбоксов: отдельные правила ширины (42px на главной и словарных страницах:
+  #typesDictTableBlock, #vaccineKindsDictTableBlock, #reasonsDictTableBlock, #positionsDictTableBlock).
+- Чекбоксы: скрытый input + две картинки (обычный / выбранный), не native-only.
+- Подсветка: при наведении — ячейка; при выборе строки — класс isSelected на tr.
+- На главной: счётчик «Объём выборки» обновляется по числу отмеченных строк
+  в первой таблице (см. app.js).
+
+--------------------------------------------------------------------------------
+7. КОНТЕКСТНЫЕ МЕНЮ (ПКМ)
+--------------------------------------------------------------------------------
+Отдельные div с position: fixed, класс .tableRowContextMenu, открываются по
+contextmenu на tbody tr.
+
+  - tableRowContextMenu        — таблица 1
+  - table2RowContextMenu       — таблица 2
+  - table3RowContextMenu       — таблица 3
+  - typesRowContextMenu        — типы медосмотра
+  - vaccineKindsRowContextMenu — виды прививок
+  - reasonsRowContextMenu      — причины непривитости
+  - positionsRowContextMenu    — должности
+
+У словарных меню пункт «Удалить» (классы deleteSelectedTypesDictRows, deleteSelectedVaccineKindsDictRows,
+deleteSelectedReasonsDictRows, deleteSelectedPositionsDictRows): удаление отмеченных чекбоксом строк;
+в таблице остаётся минимум одна строка; нужен отмеченный лист/корень каталога для этой страницы.
+
+Перед открытием меню на другой таблице вызывается hideMenu(), чтобы не висело
+несколько меню сразу.
+
+Специальные классы на пунктах меню связывают действие с JS, например:
+  tableRowContextMenuItem--openSelectModal
+  tableRowContextMenuItem--openSelectColumnModal
+  tableRowContextMenuItem--openAddHistoryModal-table2 / table3
+  tableRowContextMenuItem--openTypesAddModal
+  tableRowContextMenuItem--openVaccineKindsAddModal
+  tableRowContextMenuItem--openReasonsAddModal
+  tableRowContextMenuItem--openPositionsAddModal
+  и т.д.
+
+--------------------------------------------------------------------------------
+8. МОДАЛЬНЫЕ ОКНА (ОБЩИЙ ПАТТЕРН)
+--------------------------------------------------------------------------------
+Обертка: .selectionModal + класс isHidden для скрытия.
+Внутри: .selectionModalCard (фиксированное позиционирование по центру экрана с
+доп. смещением transform в базовом стиле), .selectionModalHeader,
+.selectionModalBody, .selectionModalFooter.
+
+Типовые элементы форм:
+  - .selectionLabel — подпись
+  - .selectionInput — обводка поля ввода
+  - .selectionSelectWrap + .selectionNativeSelect — выпадающий список
+  - .selectionTextareaWrap + .selectionNativeTextarea — многострочное поле
+  - .selectionBtn, .selectionBtnCancel, .selectionBtnOk — кнопки футера
+  - Закрытие: data-modal-close или отдельные data-* для специфичных модалок
+
+Основные id модалок (неполный перечень):
+  selectionModal, selectionColumnModal, procedureParamsModal,
+  procedureReasonDictModal,   historyAddModal, historyAdd3Modal (ПКМ табл. 3 → Добавить:
+  поля дат, примечание, тип медосмотра из словаря, виды прививок, серия, результат; OK — новая строка в tbody;
+  дополнительные строки хранятся отдельно для каждого выбранного листа каталога (10960, 10980, med_10960, med_10970),
+  при смене папки подставляются свои данные; без выбранного листа — предупреждение и запись не добавляется;
+  полный снимок строк — localStorage medosmotr.catalogTable3Overrides; устаревшие только-доп. строки — medosmotr.catalogTable3Extras;
+  «Удалить» в ПКМ табл. 3 — по отмеченным чекбоксам, любая строка; в таблице всегда остаётся минимум одна (пустая) строка),
+  historyTypeDictModal, historyVaccineKindDictModal, selectionPositionDictModal
+  (словарь должностей в модалке «Отбор» таблицы 1),
+  typesAddModal (добавление для типов / видов прививок / причин / должностей — один каркас,
+  вызов из ПКМ по строке словарной таблицы «Добавить»; при открытии поля очищаются, фокус в мнемокод),
+  mainSettingsModal — настройки с сайдбара на главной странице.
+
+--------------------------------------------------------------------------------
+9. ЛОГИКА app.js (КРАТКО)
+--------------------------------------------------------------------------------
+- После входа: скрытие auth, показ dashboard.
+- topbarDictionariesBtn: открытие/закрытие #topbarDictionariesDropdown; клики по
+  пунктам вызывают showTypesDictPage, showVaccineKindsDictPage, showReasonsDictPage,
+  showPositionsDictPage.
+- sidebarCatalogBtn: переключение между dropdown’ами по data-catalog-mode.
+- fillTypesDictTable / clearTypesDictTable, currentTypesDictLeafKey для заголовка
+  модалки «Добавить» (Профосмотр / Вакцинация); после OK по типам вызывается
+  afterHistoryTypeDictRebuild(), если открыта модалка выбора типа медосмотра.
+- Словари: константы TYPES_DICT_DATA / REASONS_DICT_DATA / VACCINE_KINDS_DICT_DATA / POSITIONS_DICT_DATA —
+  значения по умолчанию; после добавления/удаления строк используются переопределения и localStorage
+  medosmotr.dictOverrides (types.types_pretrip / types_vaccination, vaccineKinds, reasons, positions).
+  rebuildDict2ColTbody, getTypesRowsData / getReasonsRowsData / getVaccineKindsRowsData / getPositionsRowsData.
+- REASONS_DICT_DATA, syncReasonsDictGridFromStore, rebuildProcedureReasonDictModalRows:
+  единый источник отображения (с учётом переопределений) для страницы и модалки причины.
+- VACCINE_KINDS_DICT_DATA, syncVaccineKindsGridFromStore, rebuildHistoryVaccineKindDictModalRows:
+  страница и модалка вида прививок; добавление typesAddModal(source=vaccineKinds).
+- POSITIONS_DICT_DATA, syncPositionsDictGridFromStore: должности; добавление typesAddModal(source=positions).
+  Удаление строк словарей: deleteSelectedTypesDictRows (лист каталога Профосмотр/Вакцинация),
+  deleteSelectedVaccineKindsDictRows (vaccines_root), deleteSelectedReasonsDictRows (reasons_root),
+  deleteSelectedPositionsDictRows (positions_root).
+- rebuildSelectionPositionDictModalRows, selectionPositionDictTargetInputId: словарь должностей
+  общий для модалки «Отбор» (#position) и «Отбор по колонке» при колонке «Должность» (#columnValuePosition);
+  #selectionPositionOpenBtn / #selectionColumnPositionOpenBtn задают целевое поле перед открытием.
+- historyVaccineKindDictTargetInputId: #historyAdd3VaccineType или #columnValueVaccine (отбор по колонке
+  «Виды прививок» в табл. 2 и 3); procedureReasonDictTargetInputId: #procedureReason или #columnValueReason
+  (колонка «Причина непривитости» в табл. 2). Блоки #selectionColumnVaccine / #selectionColumnReason в
+  #selectionColumnModal переключаются по заголовку колонки.
+- historyTypeDictTargetInputId: #historyInspectionType или #columnValueType при отборе по колонке
+  «Тип медосмотра» (табл. 2 и 3); блок #selectionColumnType, кнопка #selectionColumnTypeOpenBtn →
+  #historyTypeDictModal.
+- Отбор по колонке для «Дата осмотра» / «Действителен до» (табл. 2 и 3): блоки #selectionColumnExamDate,
+  #selectionColumnValidUntil — поля #columnValueExamDate / #columnValueValidUntil с placeholder
+  «Выбрать дату» и Calendar.svg справа (initCalendarIconPickers, .selectionInput--withIcon).
+- initCalendarIconPickers: клик по иконке Calendar.svg в .selectionInput--withIcon открывает нативный
+  input type=date (#appNativeDatePicker), перед showPicker он позиционируется под иконкой (getBoundingClientRect);
+  значение в поле — YYYY-MM-DD; для readonly-полей даты — также клик по полю; после выбора/blur якорь сбрасывается.
+- Заполнение основных таблиц по выбору в основном каталоге (ключи вроде 10960).
+  renderCatalogData: currentCatalogLeafKey; табл. 3 — catalogTable3RowsOverrideByKey (полный список после правок) или демо + catalogTable3ExtraRowsByKey;
+  rebuildCatalogTable3FromRows / snapshotCatalogTable3RowsFromDom; trimCatalogTable3ToBaseRows при снятии каталога (5 пустых строк-шаблон).
+  Персистентность: medosmotr.catalogTable3Overrides + medosmotr.catalogTable3Extras (без override для ключа).
+  Удаление: deleteSelectedCatalogTable3Rows — снимок в override и оба ключа localStorage.
+- Модалки: open/close функции, обработчики OK, Escape, data-modal-close.
+- mainSettingsModal: открытие по .sidebarSettingsBtn.
+
+--------------------------------------------------------------------------------
+10. СТИЛИЗАЦИЯ (styles.css)
+--------------------------------------------------------------------------------
+
+10.1. Токены и базовые цвета
+  В :root задаются переменные (--text, --surface, --border, --hover, --scroll и др.)
+  для единообразия. Часто дублируются значения из макета (#0F161E, #C3CFE2, #1F8505,
+  #E0E7FF, #595959 и т.п.).
+
+10.2. Типографика
+  Основной шрифт интерфейса: Manrope (400/600), размеры 12px/16px для body-текста,
+  14px/20px для заголовков модалок и кнопок по макету.
+
+10.3. Утилита .isHidden
+  display: none (или эквивалент) для переключения экранов и блоков.
+
+10.4. Авторизация
+  Классы .authCard, .authForm, .field, .btn, .btnPrimary — отдельный визуальный блок.
+
+10.5. Дашборд
+  Сетка: topbar, sidebar (.sidebarCard), контентная карточка таблиц (.tablesCard).
+  Сайдбар: поиск, навигация, выпадающие каталоги с отступами и иконками папок 24×24.
+
+10.6. Таблицы
+  .tableWrap / .tableScroll — обёртки; у словарных страниц вертикальный скролл
+  может быть отключён через #typesDictTableBlock .tableScroll и аналоги.
+  Скроллбары: webkit + scrollbar-width для .tableScroll где включено.
+
+10.7. Модальные окна
+  Единая шапка/футер: высота шапки ~52px, border-bottom #C3CFE2; футер с border-top,
+  отступы кнопок как в макете. Отдельные селекторы #idModal .selectionModalCard
+  переопределяют ширину/высоту для конкретных окон.
+
+10.8. Поля ввода и плейсхолдеры
+  .selectionInput, .selectionSelectWrap, .selectionTextareaWrap:
+  border 1px var(--border), border-radius 4px (скругление плейсхолдеров по последнему
+  требованию), белый фон.
+  Иконка стрелки у select: .selectionSelectIcon, absolute справа, вертикально
+  по центру (top 50% + translateY).
+
+10.9. Модалка «Настройки» (#mainSettingsModal)
+  Отдельные классы .mainSettingsInner, .mainSettingsRow, .mainSettingsGrid,
+  .mainSettingsCheckRow, .mainSettingsCheck — сетка строк, чекбоксы справа,
+  кастомная отрисовка чекбокса (appearance: none, скругление 10px, зелёный фон
+  при :checked с галочкой через ::after).
+
+10.10. Выпадающее «Словари» в шапке
+  Классы .topbarDictDropdown, .topbarDictMenu, .topbarDictRow, разделители,
+  иконки у строк после разделителя.
+
+10.11. Контекстное меню
+  .tableRowContextMenu, .tableRowContextMenuItem, разделители, стрелки у подменю.
+
+--------------------------------------------------------------------------------
+11. ДОСТУПНОСТЬ И СЕМАНТИКА
+--------------------------------------------------------------------------------
+- У форм и кнопок есть aria-label, role="dialog", aria-modal где уместно.
+- Язык страницы: lang="ru".
+
+--------------------------------------------------------------------------------
+12. ЧТО МОЖНО ДОБАВИТЬ ПОЗЖЕ
+--------------------------------------------------------------------------------
+- Роутинг (отдельные URL под словари).
+- API и сохранение настроек/строк таблиц.
+- Валидация форм и единый слой состояния (например, localStorage).
+- Тесты и сборка (Vite/Webpack) при росте проекта.
+
+--------------------------------------------------------------------------------
+13. СТИЛИ «КАК В FIGMA» (ДИЗАЙН-ТОКЕНЫ И КОМПОНЕНТЫ)
+--------------------------------------------------------------------------------
+Ниже — те же решения из styles.css, но в терминологии Figma: Variables, Text styles,
+Effects, Corner radius, Stroke, Auto layout.
+
+13.1. Цветовые стили (Color variables / Local styles)
+  В коде они заданы в :root как CSS-переменные — в Figma это были бы Color styles
+  или коллекция Variables (Mode: light):
+
+  • Фон приложения (градиент)
+    - Верх: #C3CFE2 → низ: #7DA4FF (linear, 180°) — как Fill типа Gradient на Frame.
+
+  • Основной текст / заголовки интерфейса
+    - #0F161E  — в макете часто обозначали как var(--, #0F161E) или «text primary».
+
+  • Вторичный текст (плейсхолдеры, подсказки в полях)
+    - #595959  — Text secondary.
+
+  • Обводка полей ввода (stroke полей)
+    - #595959  — как Stroke 1px на инпутах (в коде var(--border)).
+
+  • Акцент (кнопка OK, выбранное состояние чекбокса в части экранов)
+    - #1F8505  — fill кнопки подтверждения, заливка выбранного чекбокса.
+
+  • Текст на акценте
+    - #FFFFFF  — на зелёной кнопке.
+
+  • Hover (ячейки таблиц, пункты меню)
+    - #E0E7FF  — как слой Fill при состоянии Hover.
+
+  • Линии сетки таблиц (между строками/столбцами), обводка чекбоксов (невыбранных)
+    - #0F161E  — var(--text) (как основной текст).
+
+  • Фон шапки таблицы / полосы скролла (визуальный акцент)
+    - #C3CFE2  — var(--scroll).
+
+  • Поверхности карточек
+    - #FFFFFF  — Basic White / surface.
+
+13.2. Скругления (Corner radius)
+  • Карточки (авторизация, сайдбар, карточка таблиц, модалки, топбар)
+    - 20px  — как единый Radius на Frame-карточке.
+
+  • Поля ввода, выпадающие списки, обёртки textarea в модалках
+    - 4px  — после последнего согласования (border-radius у .selectionInput,
+      .selectionSelectWrap, .selectionTextareaWrap).
+
+  • Кнопки закрытия модалок, мелкие контролы
+    - 10px  — у .selectionModalCloseBtn и части элементов.
+
+  • Углы самой таблицы .gridTable
+    - 10px  — на угловых ячейках thead/tbody.
+
+  • Чекбоксы в модалке «Настройки» (кастомные)
+    - 10px  — скругление квадрата.
+
+13.3. Обводка (Stroke)
+  • Поля форм в модалках: 1px, цвет #595959 (или var(--border)).
+  • Таблица: сетка 1px #0F161E между ячейками.
+  • Разделители в модалках: 1px #C3CFE2 (шапка снизу, футер сверху).
+
+13.4. Тени (Effects → Drop shadow)
+  • Карточки основного контента
+    - Многослойная тень (несколько Drop shadow подряд) — в :root как --shadowCard;
+    аналог в Figma: несколько эффектов с разными Y, blur, spread, opacity.
+
+  • Топбар
+    - Отдельный набор теней (более лёгкий), см. .topbar box-shadow.
+
+  • Модальные окна (.selectionModalCard)
+    - Типовой набор: 0 193px / 123px / 69px / 31px / 8px по Y с нарастающей
+      прозрачностью — как в UI Kit для «elevated dialog».
+
+13.5. Текстовые стили (Text styles в Figma)
+  По смыслу макета (Body/text-xs, Body/text-sm из ТЗ):
+
+  • Body / text-xs / regular
+    - Font: Manrope, 12px, line-height 16px (133%), weight 400
+    - Color: #0F161E — подписи, текст в ячейках, пункты меню.
+
+  • Body / text-xs / semibold (заголовки колонок таблиц)
+    - 12px / 16px, weight 600, color #0F161E.
+
+  • Body / text-sm / semibold (заголовки модалок, текст кнопок OK/Отмена)
+    - 14px / 20px (≈143%), weight 600.
+
+  • Плейсхолдеры и подсказки в полях
+    - Тот же 12/16 regular, цвет #595959.
+
+  • Заголовок экрана авторизации
+    - Крупнее (в коде authTitle — отдельные размеры).
+
+13.6. Auto layout (аналог во Flexbox/Grid)
+  В Figma большинство блоков было бы с Auto layout:
+
+  • Topbar, сайдбар, строки меню
+    - Direction: horizontal или vertical, Gap 10–12px, Padding 10px.
+
+  • Модалка: колонка
+    - Header (space-between: заголовок + кнопка закрытия), Body (vertical, gap),
+      Footer (horizontal, end align, gap между кнопками).
+
+  • Строка «лейбл + поле» в настройках
+    - Horizontal, space-between или grid с двумя колонками; gap между текстом
+      и контролом.
+
+  • Таблица
+    - В Figma обычно отдельный компонент ячейки; в коде — table + фиксированные
+      ширины колонок (table-layout: fixed).
+
+13.7. Компоненты Figma ↔ классы в коде
+  • Button / Primary — .btnPrimary, .selectionBtnOk (зелёный филл, белый текст).
+  • Button / Secondary — .selectionBtnCancel (обводка/светлый филл).
+  • Input / Select — .selectionInput, .selectionSelectWrap + .selectionNativeSelect.
+  • Modal / Dialog — .selectionModal + .selectionModalCard.
+  • Table / Cell — .gridTable th, td; чекбокс — компонент .chk с двумя SVG.
+  • Context menu — .tableRowContextMenu как отдельный overlay-фрейм.
+
+13.8. Иконки
+  В Figma — вложенные Instance компонентов 20×20 или 24×24; в коде — <img> из
+  ./assets/icons/ с фиксированными width/height в CSS.
+
+13.9. Состояния (States)
+  • Default / Hover для строк таблицы и пунктов меню — fill #E0E7FF на ячейке
+    или пункте.
+  • Selected row — класс isSelected на <tr>.
+  • Checkbox — два варианта иконок (off/on) вместо одного векторного с Variant.
+
+================================================================================
+  КОНЕЦ ФАЙЛА
+================================================================================

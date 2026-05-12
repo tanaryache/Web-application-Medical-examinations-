@@ -1,0 +1,3408 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Медосмотры — Авторизация</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Manrope:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="auth" id="screenAuth" aria-label="Авторизация">
+        <div class="authCard">
+          <div class="authHeader">
+            <div class="authLogo" aria-hidden="true">
+              <img src="./assets/icons/logo.svg" alt="" />
+            </div>
+
+            <h1 class="authTitle">Авторизация</h1>
+          </div>
+
+          <form class="authForm" id="authForm">
+            <div class="authFields">
+              <label class="field">
+                <span class="fieldIcon" aria-hidden="true">
+                  <img src="./assets/icons/mail.svg" alt="" />
+                </span>
+                <input
+                  class="fieldInput"
+                  name="login"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="Логин"
+                  required
+                />
+              </label>
+
+              <label class="field">
+                <span class="fieldIcon" aria-hidden="true">
+                  <img src="./assets/icons/lock-closed.svg" alt="" />
+                </span>
+                <input
+                  class="fieldInput"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Пароль"
+                  required
+                />
+              </label>
+            </div>
+
+            <p id="authFormError" class="authFormError isHidden" role="alert"></p>
+
+            <div class="authActions">
+              <button class="btn btnPrimary" type="submit">Войти</button>
+              <div class="authUnderBtn" aria-hidden="true">
+                Тестовые пользователи (как в БД после seed):<br />
+                admin / admin &nbsp;·&nbsp; nurse / nurse
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section
+        class="dashboardScreen isHidden"
+        id="screenDashboard"
+        aria-label="Картотека медосмотров"
+      >
+        <div class="dashboard" aria-hidden="true">
+          <header class="topbar">
+            <div class="topbarLogo" aria-hidden="true">
+              <img src="./assets/icons/logo.svg" alt="" />
+            </div>
+            <nav class="topbarMenu" aria-label="Главное меню">
+              <div class="topbarMenuInner">
+                <button class="topbarItem" type="button">Файл</button>
+                <button class="topbarItem" type="button">Документы</button>
+                <button class="topbarItem" type="button">Учёт</button>
+                <button class="topbarItem" type="button">Функции</button>
+                <button class="topbarItem" type="button">Отчёты</button>
+                <button id="topbarDictionariesBtn" class="topbarItem" type="button">
+                  Словари
+                  <img
+                    class="topbarCaret"
+                    src="./assets/icons/Caret_Down_MD.svg"
+                    alt=""
+                  />
+                </button>
+                <button class="topbarItem" type="button">Окно</button>
+                <button class="topbarItem" type="button">Справка</button>
+              </div>
+            </nav>
+
+            <!-- Выпадающее меню: Словари (в шапке сайта) -->
+            <div
+              id="topbarDictionariesDropdown"
+              class="topbarDictDropdown isHidden"
+              role="menu"
+              aria-label="Словари"
+            >
+              <div class="topbarDictMenu">
+                <button
+                  class="topbarDictRow topbarDictRow--preTypes"
+                  type="button"
+                  role="menuitem"
+                  data-dict-page="typesMed"
+                >
+                  <span>Тип медосмотра</span>
+                </button>
+
+                <button
+                  class="topbarDictRow topbarDictRow--preTypes"
+                  type="button"
+                  role="menuitem"
+                  data-dict-page="vaccineKinds"
+                >
+                  <span>Виды прививок</span>
+                </button>
+
+                <button
+                  class="topbarDictRow topbarDictRow--preTypes"
+                  type="button"
+                  role="menuitem"
+                  data-dict-page="reasons"
+                >
+                  <span>Причины непривитости</span>
+                </button>
+
+                <button
+                  class="topbarDictRow topbarDictRow--preTypes"
+                  type="button"
+                  role="menuitem"
+                  data-dict-page="positions"
+                >
+                  <span>Должности</span>
+                </button>
+
+                <div class="topbarDictDivider"></div>
+
+                <button class="topbarDictRow topbarDictRow--postTypes" type="button" role="menuitem">
+                  <img class="topbarDictRowIcon" src="./assets/icons/document-duplicate.svg" alt="" />
+                  <span>Типы</span>
+                </button>
+
+                <button class="topbarDictRow topbarDictRow--postTypes" type="button" role="menuitem">
+                  <img class="topbarDictRowIcon" src="./assets/icons/document-remove.svg" alt="" />
+                  <span>Виды финансовых операций</span>
+                </button>
+
+                <button class="topbarDictRow topbarDictRow--postTypes" type="button" role="menuitem">
+                  <img class="topbarDictRowIcon" src="./assets/icons/refresh.svg" alt="" />
+                  <span>Типы бюджетных перечислений</span>
+                </button>
+
+                <button class="topbarDictRow topbarDictRow--postTypes" type="button" role="menuitem">
+                  <img class="topbarDictRowIcon" src="./assets/icons/template.svg" alt="" />
+                  <span>Шаблоны</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <aside class="sidebar" aria-label="Навигация">
+            <div class="sidebarCard">
+              <div class="sidebarCatalogContainer">
+                <button
+                  id="sidebarMainHomeBtn"
+                  class="sidebarNavItem sidebarDictHomeBtn isHidden"
+                  type="button"
+                  aria-label="Главная"
+                >
+                  <span class="sidebarNavIcon" aria-hidden="true">
+                    <img src="./assets/icons/Main_Component.svg" alt="" />
+                  </span>
+                  <span class="sidebarNavText">Главная</span>
+                </button>
+
+                <button class="sidebarNavItem sidebarCatalogBtn" type="button">
+                <span class="sidebarNavIcon" aria-hidden="true">
+                  <img src="./assets/icons/icon-wrapper.svg" alt="" />
+                </span>
+                <span id="sidebarCatalogBtnText" class="sidebarNavText">Каталог</span>
+                <img class="sidebarNavCaret" src="./assets/icons/Caret_Down_MD.svg" alt="" />
+                </button>
+
+                <div
+                  class="sidebarCatalogDropdown"
+                  role="menu"
+                  aria-label="Каталог"
+                >
+                  <button
+                    class="sidebarCatalogRow sidebarCatalogRow--lvl1"
+                    type="button"
+                    role="menuitem"
+                    data-key="exec_positions"
+                  >
+                    <img
+                      class="sidebarCatalogMiniCaret"
+                      src="./assets/icons/Caret_Down_MD.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                      <label class="chk">
+                        <input class="chkInput" type="checkbox" />
+                        <img
+                          class="chkIcon chkOff"
+                          src="./assets/icons/Checkbox.svg"
+                          alt=""
+                        />
+                        <img
+                          class="chkIcon chkOn"
+                          src="./assets/icons/Checkbox%20selected.svg"
+                          alt=""
+                        />
+                      </label>
+                    <img
+                      class="sidebarCatalogRowIcon"
+                      src="./assets/icons/folder.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <span class="sidebarCatalogRowText"
+                      >Исполнения должностей</span
+                    >
+                  </button>
+
+                  <div class="sidebarCatalogSub">
+                    <button
+                      class="sidebarCatalogRow sidebarCatalogRow--lvl2"
+                      type="button"
+                      role="menuitem"
+                      data-key="stomatology"
+                    >
+                      <img
+                        class="sidebarCatalogMiniCaret"
+                        src="./assets/icons/Caret_Down_MD.svg"
+                        alt=""
+                        aria-hidden="true"
+                      />
+                      <label class="chk">
+                        <input class="chkInput" type="checkbox" />
+                        <img
+                          class="chkIcon chkOff"
+                          src="./assets/icons/Checkbox.svg"
+                          alt=""
+                        />
+                        <img
+                          class="chkIcon chkOn"
+                          src="./assets/icons/Checkbox%20selected.svg"
+                          alt=""
+                        />
+                      </label>
+                      <img
+                        class="sidebarCatalogRowIcon"
+                        src="./assets/icons/folder.svg"
+                        alt=""
+                        aria-hidden="true"
+                      />
+                      <span class="sidebarCatalogRowText">Стоматология</span>
+                    </button>
+
+                    <div class="sidebarCatalogSub sidebarCatalogSub--lvl3">
+                      <button
+                        class="sidebarCatalogRow sidebarCatalogRow--lvl3"
+                        type="button"
+                        role="menuitem"
+                        data-key="10960"
+                      >
+                        <img
+                          class="sidebarCatalogMiniCaret"
+                          src="./assets/icons/Caret_Down_MD.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <label class="chk">
+                          <input class="chkInput" type="checkbox" />
+                          <img
+                            class="chkIcon chkOff"
+                            src="./assets/icons/Checkbox.svg"
+                            alt=""
+                          />
+                          <img
+                            class="chkIcon chkOn"
+                            src="./assets/icons/Checkbox%20selected.svg"
+                            alt=""
+                          />
+                        </label>
+                        <img
+                          class="sidebarCatalogRowIcon"
+                          src="./assets/icons/folder.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <span class="sidebarCatalogRowText">10960</span>
+                      </button>
+
+                      <button
+                        class="sidebarCatalogRow sidebarCatalogRow--lvl3"
+                        type="button"
+                        role="menuitem"
+                        data-key="10980"
+                      >
+                        <img
+                          class="sidebarCatalogMiniCaret"
+                          src="./assets/icons/Caret_Down_MD.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <label class="chk">
+                          <input class="chkInput" type="checkbox" />
+                          <img
+                            class="chkIcon chkOff"
+                            src="./assets/icons/Checkbox.svg"
+                            alt=""
+                          />
+                          <img
+                            class="chkIcon chkOn"
+                            src="./assets/icons/Checkbox%20selected.svg"
+                            alt=""
+                          />
+                        </label>
+                        <img
+                          class="sidebarCatalogRowIcon"
+                          src="./assets/icons/folder.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <span class="sidebarCatalogRowText">10980</span>
+                      </button>
+
+                      <button
+                        class="sidebarCatalogRow sidebarCatalogRow--lvl3"
+                        type="button"
+                        role="menuitem"
+                        data-key="med_10960"
+                      >
+                        <img
+                          class="sidebarCatalogMiniCaret"
+                          src="./assets/icons/Caret_Down_MD.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <label class="chk">
+                          <input class="chkInput" type="checkbox" />
+                          <img
+                            class="chkIcon chkOff"
+                            src="./assets/icons/Checkbox.svg"
+                            alt=""
+                          />
+                          <img
+                            class="chkIcon chkOn"
+                            src="./assets/icons/Checkbox%20selected.svg"
+                            alt=""
+                          />
+                        </label>
+                        <img
+                          class="sidebarCatalogRowIcon"
+                          src="./assets/icons/folder.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <span class="sidebarCatalogRowText"
+                          >Мед.служба 10960</span
+                        >
+                      </button>
+
+                      <button
+                        class="sidebarCatalogRow sidebarCatalogRow--lvl3"
+                        type="button"
+                        role="menuitem"
+                        data-key="med_10970"
+                      >
+                        <img
+                          class="sidebarCatalogMiniCaret"
+                          src="./assets/icons/Caret_Down_MD.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <label class="chk">
+                          <input class="chkInput" type="checkbox" />
+                          <img
+                            class="chkIcon chkOff"
+                            src="./assets/icons/Checkbox.svg"
+                            alt=""
+                          />
+                          <img
+                            class="chkIcon chkOn"
+                            src="./assets/icons/Checkbox%20selected.svg"
+                            alt=""
+                          />
+                        </label>
+                        <img
+                          class="sidebarCatalogRowIcon"
+                          src="./assets/icons/folder.svg"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                        <span class="sidebarCatalogRowText"
+                          >Мед.служба 10970</span
+                        >
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  id="sidebarCatalogDropdownTypes"
+                  class="sidebarCatalogDropdown isHidden"
+                  role="menu"
+                  aria-label="Каталог (Типы медосмотров)"
+                >
+                  <button
+                    class="sidebarCatalogRow sidebarCatalogRow--lvl1"
+                    type="button"
+                    role="menuitem"
+                    data-key="types_med_root"
+                  >
+                    <img
+                      class="sidebarCatalogMiniCaret"
+                      src="./assets/icons/Caret_Down_MD.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <label class="chk">
+                      <input class="chkInput" type="checkbox" />
+                      <img
+                        class="chkIcon chkOff"
+                        src="./assets/icons/Checkbox.svg"
+                        alt=""
+                      />
+                      <img
+                        class="chkIcon chkOn"
+                        src="./assets/icons/Checkbox%20selected.svg"
+                        alt=""
+                      />
+                    </label>
+                    <img
+                      class="sidebarCatalogRowIcon"
+                      src="./assets/icons/folder.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <span class="sidebarCatalogRowText">(ЕК)Типы медосмотров</span>
+                  </button>
+
+                  <div class="sidebarCatalogSub">
+                    <button
+                      class="sidebarCatalogRow sidebarCatalogRow--lvl2"
+                      type="button"
+                      role="menuitem"
+                      data-key="types_pretrip"
+                    >
+                      <img
+                        class="sidebarCatalogMiniCaret sidebarCatalogMiniCaret--hidden"
+                        src="./assets/icons/Caret_Down_MD.svg"
+                        alt=""
+                        aria-hidden="true"
+                      />
+                      <label class="chk">
+                        <input class="chkInput" type="checkbox" />
+                        <img
+                          class="chkIcon chkOff"
+                          src="./assets/icons/Checkbox.svg"
+                          alt=""
+                        />
+                        <img
+                          class="chkIcon chkOn"
+                          src="./assets/icons/Checkbox%20selected.svg"
+                          alt=""
+                        />
+                      </label>
+                      <img
+                        class="sidebarCatalogRowIcon"
+                        src="./assets/icons/folder.svg"
+                        alt=""
+                        aria-hidden="true"
+                      />
+                      <span class="sidebarCatalogRowText">Профосмотр</span>
+                    </button>
+
+                    <button
+                      class="sidebarCatalogRow sidebarCatalogRow--lvl2"
+                      type="button"
+                      role="menuitem"
+                      data-key="types_vaccination"
+                    >
+                      <img
+                        class="sidebarCatalogMiniCaret sidebarCatalogMiniCaret--hidden"
+                        src="./assets/icons/Caret_Down_MD.svg"
+                        alt=""
+                        aria-hidden="true"
+                      />
+                      <label class="chk">
+                        <input class="chkInput" type="checkbox" />
+                        <img
+                          class="chkIcon chkOff"
+                          src="./assets/icons/Checkbox.svg"
+                          alt=""
+                        />
+                        <img
+                          class="chkIcon chkOn"
+                          src="./assets/icons/Checkbox%20selected.svg"
+                          alt=""
+                        />
+                      </label>
+                      <img
+                        class="sidebarCatalogRowIcon"
+                        src="./assets/icons/folder.svg"
+                        alt=""
+                        aria-hidden="true"
+                      />
+                      <span class="sidebarCatalogRowText">Вакцинация</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  id="sidebarCatalogDropdownVaccines"
+                  class="sidebarCatalogDropdown isHidden"
+                  role="menu"
+                  aria-label="Каталог (Виды прививок)"
+                >
+                  <button
+                    class="sidebarCatalogRow sidebarCatalogRow--lvl1"
+                    type="button"
+                    role="menuitem"
+                    data-key="vaccines_root"
+                  >
+                    <img
+                      class="sidebarCatalogMiniCaret"
+                      src="./assets/icons/Caret_Down_MD.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <label class="chk">
+                      <input class="chkInput" type="checkbox" />
+                      <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                      <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                    </label>
+                    <img
+                      class="sidebarCatalogRowIcon"
+                      src="./assets/icons/folder.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <span class="sidebarCatalogRowText">(ЕК)Виды прививок</span>
+                  </button>
+                </div>
+
+                <div
+                  id="sidebarCatalogDropdownReasons"
+                  class="sidebarCatalogDropdown isHidden"
+                  role="menu"
+                  aria-label="Каталог (Причины непривитости)"
+                >
+                  <button
+                    class="sidebarCatalogRow sidebarCatalogRow--lvl1"
+                    type="button"
+                    role="menuitem"
+                    data-key="reasons_root"
+                  >
+                    <img
+                      class="sidebarCatalogMiniCaret"
+                      src="./assets/icons/Caret_Down_MD.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <label class="chk">
+                      <input class="chkInput" type="checkbox" />
+                      <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                      <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                    </label>
+                    <img
+                      class="sidebarCatalogRowIcon"
+                      src="./assets/icons/folder.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <span class="sidebarCatalogRowText">(ЕК)Причины непривитости</span>
+                  </button>
+                </div>
+
+                <div
+                  id="sidebarCatalogDropdownPositions"
+                  class="sidebarCatalogDropdown isHidden"
+                  role="menu"
+                  aria-label="Каталог (Должности)"
+                >
+                  <button
+                    class="sidebarCatalogRow sidebarCatalogRow--lvl1"
+                    type="button"
+                    role="menuitem"
+                    data-key="positions_root"
+                  >
+                    <img
+                      class="sidebarCatalogMiniCaret"
+                      src="./assets/icons/Caret_Down_MD.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <label class="chk">
+                      <input class="chkInput" type="checkbox" />
+                      <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                      <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                    </label>
+                    <img
+                      class="sidebarCatalogRowIcon"
+                      src="./assets/icons/folder.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <span class="sidebarCatalogRowText">Должности</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sidebarBottom">
+                <div class="sidebarSettingsContainer">
+                  <button
+                    class="sidebarNavItem sidebarSettingsBtn"
+                    type="button"
+                  >
+                    <span class="sidebarNavIcon" aria-hidden="true">
+                      <img src="./assets/icons/Setting_01.svg" alt="" />
+                    </span>
+                    <span class="sidebarNavText">Настройки</span>
+                  </button>
+                </div>
+
+                <div class="sidebarUserContainer">
+                  <button class="sidebarNavItem sidebarUserBtn" type="button">
+                    <span class="sidebarNavIcon" aria-hidden="true">
+                      <img src="./assets/icons/User.svg" alt="" />
+                    </span>
+                    <span class="sidebarNavText">Пользователь</span>
+                    <span class="sidebarUserExitIcon" aria-hidden="true">
+                      <img src="./assets/icons/Log_Out.svg" alt="" />
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+          <section class="tablesCard" aria-label="Картотека медосмотров">
+            <div class="tablesCardInner">
+              <section class="tableBlock">
+                <h2 class="tableTitle">
+                  Картотека медосмотров
+                  <span class="tableVolumeBadge">Объем выборки: 1</span>
+                  <button
+                    id="clearCatalogFilterBlock0"
+                    class="tableActionBadge"
+                    type="button"
+                  >
+                    Очистить фильтры
+                  </button>
+                </h2>
+                <div class="tableWrap">
+                  <div class="tableScroll">
+                  <table class="gridTable">
+                    <thead>
+                      <tr>
+                        <th class="colCheck">
+                          <label class="chk">
+                            <input
+                              class="chkInput chkInputSelectAll"
+                              type="checkbox"
+                              aria-label="Выбрать все строки"
+                            />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </th>
+                        <th>Период с</th>
+                        <th>Период по</th>
+                        <th>Фамилия</th>
+                        <th>Имя</th>
+                        <th>Отчество</th>
+                        <th>Пол</th>
+                        <th>Полных лет</th>
+                        <th>Должность</th>
+                        <th>Подразделение</th>
+                        <th>Категория</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  </div>
+                </div>
+              </section>
+
+              <section class="tableBlock">
+                <h2 class="tableTitle">
+                  Картотека медосмотров
+                  <span class="tableVolumeBadge">Типы</span>
+                  <button
+                    id="clearCatalogFilterBlock1"
+                    class="tableActionBadge"
+                    type="button"
+                  >
+                    Очистить фильтры
+                  </button>
+                </h2>
+                <div class="tableWrap">
+                  <div class="tableScroll">
+                  <table class="gridTable">
+                    <thead>
+                      <tr>
+                        <th class="colCheck">
+                          <label class="chk">
+                            <input
+                              class="chkInput chkInputSelectAll"
+                              type="checkbox"
+                              aria-label="Выбрать все строки"
+                            />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </th>
+                        <th>Дата осмотра</th>
+                        <th>Действителен до</th>
+                        <th>Тип медосмотра</th>
+                        <th>Примечание</th>
+                        <th>Остаток (дни)</th>
+                        <th>Серия</th>
+                        <th>Результат</th>
+                        <th>Виды прививок</th>
+                        <th>Причина непривитости</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  </div>
+                </div>
+              </section>
+
+              <section class="tableBlock">
+                <h2 class="tableTitle">
+                  (ЕК)Картотека медосмотров
+                  <span class="tableVolumeBadge">История прохождения</span>
+                  <button
+                    id="clearCatalogFilterBlock2"
+                    class="tableActionBadge"
+                    type="button"
+                  >
+                    Очистить фильтры
+                  </button>
+                </h2>
+                <div class="tableWrap">
+                  <div class="tableScroll">
+                  <table class="gridTable">
+                    <thead>
+                      <tr>
+                        <th class="colCheck">
+                          <label class="chk">
+                            <input
+                              class="chkInput chkInputSelectAll"
+                              type="checkbox"
+                              aria-label="Выбрать все строки"
+                            />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </th>
+                        <th>Дата осмотра</th>
+                        <th>Действителен до</th>
+                        <th>Примечание</th>
+                        <th>Тип медосмотра</th>
+                        <th>Серия</th>
+                        <th>Результат</th>
+                        <th>Виды прививок</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img
+                              class="chkIcon chkOff"
+                              src="./assets/icons/Checkbox.svg"
+                              alt=""
+                            />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  </div>
+                </div>
+              </section>
+
+              <section
+                id="typesDictTableBlock"
+                class="tableBlock isHidden"
+                aria-label="Словарь типов медосмотра"
+              >
+                <h2 class="tableTitle">(ЕК)Типы медосмотра</h2>
+
+                <div class="tableWrap">
+                  <div class="tableScroll">
+                    <table class="gridTable">
+                      <thead>
+                        <tr>
+                          <th class="colCheck">
+                            <label class="chk">
+                              <input
+                                class="chkInput chkInputSelectAll"
+                                type="checkbox"
+                                aria-label="Выбрать все строки"
+                              />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </th>
+                          <th>Мнемокод</th>
+                          <th>Наименование</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="chk">
+                              <input class="chkInput" type="checkbox" />
+                              <img
+                                class="chkIcon chkOff"
+                                src="./assets/icons/Checkbox.svg"
+                                alt=""
+                              />
+                              <img
+                                class="chkIcon chkOn"
+                                src="./assets/icons/Checkbox%20selected.svg"
+                                alt=""
+                              />
+                            </label>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              <section
+                id="vaccineKindsDictTableBlock"
+                class="tableBlock isHidden"
+                aria-label="Словарь видов прививок"
+              >
+                <h2 class="tableTitle">(ЕК)Виды прививок</h2>
+
+                <div class="tableWrap">
+                  <div class="tableScroll">
+                    <table class="gridTable">
+                      <thead>
+                        <tr>
+                          <th class="colCheck">
+                            <label class="chk">
+                              <input
+                                class="chkInput chkInputSelectAll"
+                                type="checkbox"
+                                aria-label="Выбрать все строки"
+                              />
+                              <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                              <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                            </label>
+                          </th>
+                          <th>Мнемокод</th>
+                          <th>Наименование</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              <section
+                id="reasonsDictTableBlock"
+                class="tableBlock isHidden"
+                aria-label="Словарь причин непривитости"
+              >
+                <h2 class="tableTitle">(ЕК)Причины непривитости</h2>
+
+                <div class="tableWrap">
+                  <div class="tableScroll">
+                    <table class="gridTable">
+                      <thead>
+                        <tr>
+                          <th class="colCheck">
+                            <label class="chk">
+                              <input
+                                class="chkInput chkInputSelectAll"
+                                type="checkbox"
+                                aria-label="Выбрать все строки"
+                              />
+                              <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                              <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                            </label>
+                          </th>
+                          <th>Мнемокод</th>
+                          <th>Наименование</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              <section
+                id="positionsDictTableBlock"
+                class="tableBlock isHidden"
+                aria-label="Словарь должностей"
+              >
+                <h2 class="tableTitle">Должности</h2>
+
+                <div class="tableWrap">
+                  <div class="tableScroll">
+                    <table class="gridTable">
+                      <thead>
+                        <tr>
+                          <th class="colCheck">
+                            <label class="chk">
+                              <input
+                                class="chkInput chkInputSelectAll"
+                                type="checkbox"
+                                aria-label="Выбрать все строки"
+                              />
+                              <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                              <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                            </label>
+                          </th>
+                          <th>Мнемокод</th>
+                          <th>Наименование</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                        <tr>
+                          <td><label class="chk"><input class="chkInput" type="checkbox" /><img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" /><img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" /></label></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Контекстное меню по ПКМ на строках 1-й таблицы -->
+            <div
+              id="tableRowContextMenu"
+              class="tableRowContextMenu"
+              role="menu"
+              aria-label="Меню строки"
+            >
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--openSelectModal"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/filter.svg" alt="" />
+                <span>Отобрать</span>
+              </button>
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--openSelectColumnModal"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/filter.svg" alt="" />
+                <span>Отобрать по колонке</span>
+              </button>
+              <button
+                class="tableRowContextMenuItem"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/refresh.svg" alt="" />
+                <span>Обновить</span>
+              </button>
+              <button
+                class="tableRowContextMenuItem"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/pencil-alt.svg" alt="" />
+                <span>Исправить</span>
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Мед полис</span>
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Массовое добавление</span>
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>(Вакцинация)Список</span>
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Расширения</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Обмен</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Вид</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Представления</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/Setting_01.svg" alt="" />
+                <span>Настройки</span>
+              </button>
+            </div>
+
+            <!-- Контекстное меню по ПКМ на строках 2-й таблицы -->
+            <div
+              id="table2RowContextMenu"
+              class="tableRowContextMenu"
+              role="menu"
+              aria-label="Меню строки (таблица 2)"
+            >
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--openSelectColumnModal"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/filter.svg" alt="" />
+                <span>Отобрать по колонке</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/document-remove.svg" alt="" />
+                <span>Удалить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/refresh.svg" alt="" />
+                <span>Обновить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--openAddHistoryModal tableRowContextMenuItem--openAddHistoryModal-table2" type="button" role="menuitem">
+                <img src="./assets/icons/plus.svg" alt="" />
+                <span>Добавить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--openReasonModal" type="button" role="menuitem">
+                <img src="./assets/icons/document-duplicate.svg" alt="" />
+                <span>Указать причину непривитости</span>
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Расширения</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Обмен</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Вид</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Представления</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/Setting_01.svg" alt="" />
+                <span>Настройки</span>
+              </button>
+            </div>
+
+            <!-- Контекстное меню по ПКМ на строках 3-й таблицы -->
+            <div
+              id="table3RowContextMenu"
+              class="tableRowContextMenu"
+              role="menu"
+              aria-label="Меню строки (таблица 3)"
+            >
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--openSelectColumnModal"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/filter.svg" alt="" />
+                <span>Отобрать по колонке</span>
+              </button>
+
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--openAddHistoryModal tableRowContextMenuItem--openAddHistoryModal-table3"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/plus.svg" alt="" />
+                <span>Добавить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--duplicateTable3Row" type="button" role="menuitem">
+                <img src="./assets/icons/document-duplicate.svg" alt="" />
+                <span>Размножить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--editTable3Row" type="button" role="menuitem">
+                <img src="./assets/icons/pencil-alt.svg" alt="" />
+                <span>Исправить</span>
+              </button>
+
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--deleteSelectedTable3Rows"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/document-remove.svg" alt="" />
+                <span>Удалить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/refresh.svg" alt="" />
+                <span>Обновить</span>
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Обмен</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Вид</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Представления</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/Setting_01.svg" alt="" />
+                <span>Настройки</span>
+              </button>
+            </div>
+
+            <!-- Контекстное меню по ПКМ на строках таблицы "Типы медосмотра" -->
+            <div
+              id="typesRowContextMenu"
+              class="tableRowContextMenu"
+              role="menu"
+              aria-label="Меню строки (таблица типы медосмотра)"
+            >
+              <button
+                class="tableRowContextMenuItem"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/filter.svg" alt="" />
+                <span>Отобрать по колонке</span>
+              </button>
+
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--openTypesAddModal"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/plus.svg" alt="" />
+                <span>Добавить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/document-duplicate.svg" alt="" />
+                <span>Размножить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/pencil-alt.svg" alt="" />
+                <span>Исправить</span>
+              </button>
+
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--deleteSelectedTypesDictRows"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/document-remove.svg" alt="" />
+                <span>Удалить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/refresh.svg" alt="" />
+                <span>Обновить</span>
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Обмен</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Вид</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Представления</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/Setting_01.svg" alt="" />
+                <span>Настройки</span>
+              </button>
+            </div>
+
+            <div
+              id="vaccineKindsRowContextMenu"
+              class="tableRowContextMenu"
+              role="menu"
+              aria-label="Меню строки (таблица видов прививок)"
+            >
+              <button
+                class="tableRowContextMenuItem"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/filter.svg" alt="" />
+                <span>Отобрать по колонке</span>
+              </button>
+
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--openVaccineKindsAddModal"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/plus.svg" alt="" />
+                <span>Добавить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/document-duplicate.svg" alt="" />
+                <span>Размножить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/pencil-alt.svg" alt="" />
+                <span>Исправить</span>
+              </button>
+
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--deleteSelectedVaccineKindsDictRows"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/document-remove.svg" alt="" />
+                <span>Удалить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/refresh.svg" alt="" />
+                <span>Обновить</span>
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Обмен</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Вид</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Представления</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/Setting_01.svg" alt="" />
+                <span>Настройки</span>
+              </button>
+            </div>
+
+            <div
+              id="reasonsRowContextMenu"
+              class="tableRowContextMenu"
+              role="menu"
+              aria-label="Меню строки (таблица причины непривитости)"
+            >
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/filter.svg" alt="" />
+                <span>Отобрать по колонке</span>
+              </button>
+
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--openReasonsAddModal"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/plus.svg" alt="" />
+                <span>Добавить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/document-duplicate.svg" alt="" />
+                <span>Размножить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/pencil-alt.svg" alt="" />
+                <span>Исправить</span>
+              </button>
+
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--deleteSelectedReasonsDictRows"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/document-remove.svg" alt="" />
+                <span>Удалить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/refresh.svg" alt="" />
+                <span>Обновить</span>
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Обмен</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Вид</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Представления</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/Setting_01.svg" alt="" />
+                <span>Настройки</span>
+              </button>
+            </div>
+
+            <div
+              id="positionsRowContextMenu"
+              class="tableRowContextMenu"
+              role="menu"
+              aria-label="Меню строки (таблица должности)"
+            >
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/filter.svg" alt="" />
+                <span>Отобрать по колонке</span>
+              </button>
+
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--openPositionsAddModal"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/plus.svg" alt="" />
+                <span>Добавить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/document-duplicate.svg" alt="" />
+                <span>Размножить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/pencil-alt.svg" alt="" />
+                <span>Исправить</span>
+              </button>
+
+              <button
+                class="tableRowContextMenuItem tableRowContextMenuItem--deleteSelectedPositionsDictRows"
+                type="button"
+                role="menuitem"
+              >
+                <img src="./assets/icons/document-remove.svg" alt="" />
+                <span>Удалить</span>
+              </button>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/refresh.svg" alt="" />
+                <span>Обновить</span>
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Обмен</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Вид</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+              <button class="tableRowContextMenuItem tableRowContextMenuItem--hasArrow tableRowContextMenuItem--noIcon" type="button" role="menuitem">
+                <span>Представления</span>
+                <img src="./assets/icons/Chevron_Right_MD.svg" alt="" />
+              </button>
+
+              <div class="tableRowContextMenuDivider"></div>
+
+              <button class="tableRowContextMenuItem" type="button" role="menuitem">
+                <img src="./assets/icons/Setting_01.svg" alt="" />
+                <span>Настройки</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- Модальное окно: Настройки (главная страница) -->
+    <div
+      id="mainSettingsModal"
+      class="selectionModal isHidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Картотека медосмотров: Настройки"
+    >
+      <div class="selectionModalCard">
+        <div class="selectionModalHeader">
+          <div class="selectionModalTitle">Картотека медосмотров: Настройки</div>
+          <button
+            class="selectionModalCloseBtn"
+            type="button"
+            aria-label="Закрыть"
+            data-main-settings-close
+          >
+            <img class="selectionModalCloseIcon" src="./assets/icons/x.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="selectionModalBody">
+            <div class="mainSettingsInner">
+            <h3 class="mainSettingsSectionTitle">Параметры запроса</h3>
+
+            <div class="mainSettingsGrid">
+              <div class="mainSettingsRow">
+                <label class="mainSettingsLabel" for="mainSettingsHint">Использовать "подсказку":</label>
+                <div class="selectionSelectWrap">
+                  <select id="mainSettingsHint" class="selectionNativeSelect">
+                    <option selected>Да или нет</option>
+                    <option>Да</option>
+                    <option>Нет</option>
+                  </select>
+                  <img class="selectionSelectIcon" src="./assets/icons/Caret_Down_MD.svg" alt="" />
+                </div>
+              </div>
+
+              <div class="mainSettingsRow">
+                <label class="mainSettingsLabel" for="mainSettingsLimit">Ограничивать объём выборки:</label>
+                <div class="selectionSelectWrap">
+                  <select id="mainSettingsLimit" class="selectionNativeSelect">
+                    <option selected>Да или нет</option>
+                    <option>Да</option>
+                    <option>Нет</option>
+                  </select>
+                  <img class="selectionSelectIcon" src="./assets/icons/Caret_Down_MD.svg" alt="" />
+                </div>
+              </div>
+
+              <div class="mainSettingsRow">
+                <label class="mainSettingsLabel" for="mainSettingsInterrupt">Разрешать прерывание запроса:</label>
+                <div class="selectionSelectWrap">
+                  <select id="mainSettingsInterrupt" class="selectionNativeSelect">
+                    <option selected>Выберите</option>
+                    <option>Да</option>
+                    <option>Нет</option>
+                  </select>
+                  <img class="selectionSelectIcon" src="./assets/icons/Caret_Down_MD.svg" alt="" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mainSettingsCheckList">
+              <label class="mainSettingsCheckRow">
+                <span>Определять объём выборки</span>
+                <input class="mainSettingsCheck" type="checkbox" />
+              </label>
+              <label class="mainSettingsCheckRow">
+                <span>Учитывать регистр символов</span>
+                <input class="mainSettingsCheck" type="checkbox" />
+              </label>
+              <label class="mainSettingsCheckRow">
+                <span>Определять кол-во отмеченных записей</span>
+                <input class="mainSettingsCheck" type="checkbox" />
+              </label>
+            </div>
+
+            <h3 class="mainSettingsSectionTitle">Использовать</h3>
+            <div class="mainSettingsCheckList">
+              <label class="mainSettingsCheckRow">
+                <span>Позиционирование в режиме списка</span>
+                <input class="mainSettingsCheck" type="checkbox" />
+              </label>
+              <label class="mainSettingsCheckRow">
+                <span>Позиционирование в режиме словаря</span>
+                <input class="mainSettingsCheck" type="checkbox" />
+              </label>
+              <label class="mainSettingsCheckRow">
+                <span>Условия отбора в режиме словаря</span>
+                <input class="mainSettingsCheck" type="checkbox" />
+              </label>
+            </div>
+
+            <h3 class="mainSettingsSectionTitle">Параметры отображения раздела</h3>
+            <div class="mainSettingsCheckList">
+              <label class="mainSettingsCheckRow">
+                <span>Разрешить перекомпоновку окон</span>
+                <input class="mainSettingsCheck" type="checkbox" />
+              </label>
+            </div>
+            </div>
+        </div>
+
+        <div class="selectionModalFooter">
+          <button class="selectionBtn selectionBtnCancel" type="button" data-main-settings-close>
+            Отмена
+          </button>
+          <button id="mainSettingsOkBtn" class="selectionBtn selectionBtnOk" type="button">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно: Отбор -->
+    <div id="selectionModal" class="selectionModal isHidden" role="dialog" aria-modal="true" aria-label="Картотека медосмотров: Отбор">
+      <div class="selectionModalCard">
+        <div class="selectionModalHeader">
+          <div class="selectionModalTitle">
+            Картотека медосмотров
+            <span class="tableVolumeBadge">Отбор</span>
+          </div>
+          <button class="selectionModalCloseBtn" type="button" aria-label="Закрыть" data-modal-close>
+            <img class="selectionModalCloseIcon" src="./assets/icons/x.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="selectionModalBody">
+          <form id="selectionForm">
+            <div class="selectionModalGrid">
+              <label class="selectionLabel" for="dateFrom">Срок действия с:</label>
+              <div class="selectionInput selectionInput--withIcon">
+                <input id="dateFrom" class="selectionNativeInput" type="text" placeholder="Выбрать дату" />
+                <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+              </div>
+
+              <label class="selectionLabel" for="dateTo">Срок действия по:</label>
+              <div class="selectionInput selectionInput--withIcon">
+                <input id="dateTo" class="selectionNativeInput" type="text" placeholder="Выбрать дату" />
+                <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+              </div>
+
+              <label class="selectionLabel" for="planDateFrom">Плановая дата с:</label>
+              <div class="selectionInput selectionInput--withIcon">
+                <input id="planDateFrom" class="selectionNativeInput" type="text" placeholder="Выбрать дату" />
+                <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+              </div>
+
+              <label class="selectionLabel" for="planDateTo">Плановая дата по:</label>
+              <div class="selectionInput selectionInput--withIcon">
+                <input id="planDateTo" class="selectionNativeInput" type="text" placeholder="Выбрать дату" />
+                <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+              </div>
+
+              <label class="selectionLabel" for="inspectionType">Тип осмотра:</label>
+              <div class="selectionInput selectionInput--withEllipsis">
+                <input id="inspectionType" class="selectionNativeInput" type="text" placeholder="Выбрать" readonly />
+                <img class="selectionInputIcon" src="./assets/icons/Overflow.svg" alt="" />
+              </div>
+
+              <label class="selectionLabel" for="vaccineType">Виды прививок:</label>
+              <div class="selectionInput selectionInput--withEllipsis">
+                <input id="vaccineType" class="selectionNativeInput" type="text" placeholder="Выбрать" readonly />
+                <img class="selectionInputIcon" src="./assets/icons/Overflow.svg" alt="" />
+              </div>
+
+              <label class="selectionLabel" for="position">Должность:</label>
+              <div class="selectionInput selectionInput--full selectionInput--withEllipsis">
+                <input id="position" class="selectionNativeInput" type="text" placeholder="Выбрать" readonly />
+                <button
+                  id="selectionPositionOpenBtn"
+                  class="selectionInputActionBtn"
+                  type="button"
+                  aria-label="Открыть словарь должностей"
+                >
+                  <img class="selectionInputIcon" src="./assets/icons/Overflow.svg" alt="" />
+                </button>
+              </div>
+
+              <label class="selectionLabel" for="ageFrom">Возраст с:</label>
+              <div class="selectionInput">
+                <input id="ageFrom" class="selectionNativeInput" type="text" placeholder="Напишите" />
+              </div>
+
+              <label class="selectionLabel" for="ageTo">Возраст по:</label>
+              <div class="selectionInput">
+                <input id="ageTo" class="selectionNativeInput" type="text" placeholder="Напишите" />
+              </div>
+
+              <label class="selectionLabel" for="examDateFrom">Дата осмотра с:</label>
+              <div class="selectionInput selectionInput--withIcon">
+                <input id="examDateFrom" class="selectionNativeInput" type="text" placeholder="Выбрать дату" />
+                <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+              </div>
+
+              <label class="selectionLabel" for="examDateTo">Дата осмотра по:</label>
+              <div class="selectionInput selectionInput--withIcon">
+                <input id="examDateTo" class="selectionNativeInput" type="text" placeholder="Выбрать дату" />
+                <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+              </div>
+
+              <label class="selectionLabel" for="shownDismissed">Показать уволенных:</label>
+              <div class="selectionSelectWrap">
+                <select id="shownDismissed" class="selectionNativeSelect">
+                  <option value="" selected>Выберите</option>
+                  <option value="yes">Да</option>
+                  <option value="no">Нет</option>
+                </select>
+                <img class="selectionSelectIcon" src="./assets/icons/Caret_Down_MD.svg" alt="" />
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="selectionModalFooter">
+          <button class="selectionBtn selectionBtnCancel" type="button" data-modal-close>Отмена</button>
+          <button id="selectionOkBtn" class="selectionBtn selectionBtnOk" type="button">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно: Отбор по колонке -->
+    <div
+      id="selectionColumnModal"
+      class="selectionModal isHidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Картотека медосмотров: Отбор по колонке"
+    >
+      <div class="selectionModalCard">
+        <div class="selectionModalHeader">
+          <div class="selectionModalTitle">
+            Картотека медосмотров
+            <span class="tableVolumeBadge">Отбор по колонке</span>
+          </div>
+          <button
+            class="selectionModalCloseBtn"
+            type="button"
+            aria-label="Закрыть"
+            data-modal-close
+          >
+            <img class="selectionModalCloseIcon" src="./assets/icons/x.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="selectionModalBody">
+          <form id="selectionColumnForm">
+            <div id="selectionColumnSingle" class="selectionColumnField">
+              <label id="selectionColumnLabel" class="selectionLabel" for="columnValue">Фамилия</label>
+              <div class="selectionInput selectionInput--full">
+                <input
+                  id="columnValue"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Заполните"
+                />
+              </div>
+            </div>
+
+            <div id="selectionColumnPosition" class="selectionColumnField isHidden">
+              <label
+                id="selectionColumnPositionLabel"
+                class="selectionLabel"
+                for="columnValuePosition"
+              >
+                Должность
+              </label>
+              <div class="selectionInput selectionInput--full selectionInput--withEllipsis">
+                <input
+                  id="columnValuePosition"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать"
+                  readonly
+                />
+                <button
+                  id="selectionColumnPositionOpenBtn"
+                  class="selectionInputActionBtn"
+                  type="button"
+                  aria-label="Открыть словарь должностей"
+                >
+                  <img class="selectionInputIcon" src="./assets/icons/Overflow.svg" alt="" />
+                </button>
+              </div>
+            </div>
+
+            <div id="selectionColumnVaccine" class="selectionColumnField isHidden">
+              <label
+                id="selectionColumnVaccineLabel"
+                class="selectionLabel"
+                for="columnValueVaccine"
+              >
+                Виды прививок
+              </label>
+              <div class="selectionInput selectionInput--full selectionInput--withEllipsis">
+                <input
+                  id="columnValueVaccine"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать"
+                  readonly
+                />
+                <button
+                  id="selectionColumnVaccineOpenBtn"
+                  class="selectionInputActionBtn"
+                  type="button"
+                  aria-label="Открыть словарь видов прививок"
+                >
+                  <img class="selectionInputIcon" src="./assets/icons/Overflow.svg" alt="" />
+                </button>
+              </div>
+            </div>
+
+            <div id="selectionColumnReason" class="selectionColumnField isHidden">
+              <label
+                id="selectionColumnReasonLabel"
+                class="selectionLabel"
+                for="columnValueReason"
+              >
+                Причина непривитости
+              </label>
+              <div class="selectionInput selectionInput--full selectionInput--withEllipsis">
+                <input
+                  id="columnValueReason"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать"
+                  readonly
+                />
+                <button
+                  id="selectionColumnReasonOpenBtn"
+                  class="selectionInputActionBtn"
+                  type="button"
+                  aria-label="Открыть словарь причин непривитости"
+                >
+                  <img class="selectionInputIcon" src="./assets/icons/Overflow.svg" alt="" />
+                </button>
+              </div>
+            </div>
+
+            <div id="selectionColumnType" class="selectionColumnField isHidden">
+              <label
+                id="selectionColumnTypeLabel"
+                class="selectionLabel"
+                for="columnValueType"
+              >
+                Тип медосмотра
+              </label>
+              <div class="selectionInput selectionInput--full selectionInput--withEllipsis">
+                <input
+                  id="columnValueType"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать"
+                  readonly
+                />
+                <button
+                  id="selectionColumnTypeOpenBtn"
+                  class="selectionInputActionBtn"
+                  type="button"
+                  aria-label="Открыть словарь типов медосмотра"
+                >
+                  <img class="selectionInputIcon" src="./assets/icons/Overflow.svg" alt="" />
+                </button>
+              </div>
+            </div>
+
+            <div id="selectionColumnExamDate" class="selectionColumnField isHidden">
+              <label
+                id="selectionColumnExamDateLabel"
+                class="selectionLabel"
+                for="columnValueExamDate"
+              >
+                Дата осмотра
+              </label>
+              <div class="selectionInput selectionInput--full selectionInput--withIcon">
+                <input
+                  id="columnValueExamDate"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать дату"
+                />
+                <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+              </div>
+            </div>
+
+            <div id="selectionColumnValidUntil" class="selectionColumnField isHidden">
+              <label
+                id="selectionColumnValidUntilLabel"
+                class="selectionLabel"
+                for="columnValueValidUntil"
+              >
+                Действителен до
+              </label>
+              <div class="selectionInput selectionInput--full selectionInput--withIcon">
+                <input
+                  id="columnValueValidUntil"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать дату"
+                />
+                <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+              </div>
+            </div>
+
+            <div id="selectionColumnPeriod" class="selectionColumnField isHidden">
+              <div class="selectionColumnPeriodRow">
+                <label class="selectionLabel" for="columnPeriodFrom">Период с:</label>
+                <div class="selectionInput selectionInput--full selectionInput--withIcon">
+                  <input
+                    id="columnPeriodFrom"
+                    class="selectionNativeInput"
+                    type="text"
+                    placeholder="Заполните"
+                  />
+                  <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+                </div>
+              </div>
+
+              <div class="selectionColumnPeriodRow">
+                <label class="selectionLabel" for="columnPeriodTo">Период по:</label>
+                <div class="selectionInput selectionInput--full selectionInput--withIcon">
+                  <input
+                    id="columnPeriodTo"
+                    class="selectionNativeInput"
+                    type="text"
+                    placeholder="Заполните"
+                  />
+                  <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="selectionModalFooter">
+          <button
+            class="selectionBtn selectionBtnCancel"
+            type="button"
+            data-modal-close
+          >
+            Отмена
+          </button>
+          <button
+            id="selectionColumnOkBtn"
+            class="selectionBtn selectionBtnOk"
+            type="button"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно: Параметры процедуры -->
+    <div
+      id="procedureParamsModal"
+      class="selectionModal isHidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Параметры процедуры"
+    >
+      <div class="selectionModalCard">
+        <div class="selectionModalHeader">
+          <div class="selectionModalTitle">Параметры процедуры</div>
+          <button
+            class="selectionModalCloseBtn"
+            type="button"
+            aria-label="Закрыть"
+            data-modal-close
+          >
+            <img class="selectionModalCloseIcon" src="./assets/icons/x.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="selectionModalBody">
+          <form id="procedureParamsForm">
+            <div class="selectionColumnField">
+              <label class="selectionLabel" for="procedureReason">Причина:</label>
+              <div class="selectionInput selectionInput--full selectionInput--withEllipsis">
+                <input
+                  id="procedureReason"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать"
+                  readonly
+                />
+                <button
+                  id="procedureReasonOpenBtn"
+                  class="selectionInputActionBtn"
+                  type="button"
+                  aria-label="Открыть словарь причин"
+                >
+                  <img class="selectionInputIcon" src="./assets/icons/Overflow.svg" alt="" />
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="selectionModalFooter">
+          <button
+            class="selectionBtn selectionBtnCancel"
+            type="button"
+            data-modal-close
+          >
+            Отмена
+          </button>
+          <button
+            id="procedureParamsOkBtn"
+            class="selectionBtn selectionBtnOk"
+            type="button"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно: Словарь причин непривитости -->
+    <div
+      id="procedureReasonDictModal"
+      class="selectionModal isHidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="(ЕК)Причина непривитости"
+    >
+      <div class="selectionModalCard">
+        <div class="selectionModalHeader">
+          <div class="selectionModalTitle">(ЕК)Причина непривитости</div>
+          <button
+            class="selectionModalCloseBtn"
+            type="button"
+            aria-label="Закрыть"
+            data-modal-close
+          >
+            <img class="selectionModalCloseIcon" src="./assets/icons/x.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="selectionModalBody">
+          <div class="reasonDictTableWrap">
+            <div class="reasonDictTableScroll">
+              <table class="gridTable reasonDictTable">
+                <thead>
+                  <tr>
+                    <th class="colCheck">
+                      <label class="chk">
+                        <input
+                          id="reasonDictSelectAll"
+                          class="chkInput"
+                          type="checkbox"
+                          aria-label="Выбрать все причины"
+                        />
+                        <img
+                          class="chkIcon chkOff"
+                          src="./assets/icons/Checkbox.svg"
+                          alt=""
+                        />
+                        <img
+                          class="chkIcon chkOn"
+                          src="./assets/icons/Checkbox%20selected.svg"
+                          alt=""
+                        />
+                      </label>
+                    </th>
+                    <th>Мнемокод</th>
+                    <th>Наименование</th>
+                  </tr>
+                </thead>
+                <!-- Строки подставляются из REASONS_DICT_DATA при открытии (app.js) -->
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="selectionModalFooter">
+          <button
+            class="selectionBtn selectionBtnCancel"
+            type="button"
+            data-modal-close
+          >
+            Отмена
+          </button>
+          <button
+            id="procedureReasonDictOkBtn"
+            class="selectionBtn selectionBtnOk"
+            type="button"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно: (ЕК)Профосмотр / Добавление -->
+    <div
+      id="typesAddModal"
+      class="selectionModal isHidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="(ЕК)Профосмотр Добавление"
+    >
+      <div class="selectionModalCard">
+        <div class="selectionModalHeader">
+          <div class="selectionModalTitle">
+            (ЕК)Профосмотр<span class="tableVolumeBadge">Добавление</span>
+          </div>
+          <button
+            class="selectionModalCloseBtn"
+            type="button"
+            aria-label="Закрыть"
+            data-modal-close
+          >
+            <img class="selectionModalCloseIcon" src="./assets/icons/x.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="selectionModalBody">
+          <form id="typesAddForm">
+            <div class="selectionColumnField">
+              <label class="selectionLabel" for="typesAddMnemonic">Мнемокод:</label>
+              <div class="selectionInput selectionInput--full">
+                <input
+                  id="typesAddMnemonic"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Заполните"
+                />
+              </div>
+            </div>
+
+            <div class="selectionColumnField">
+              <label class="selectionLabel" for="typesAddName">Наименование:</label>
+              <div class="selectionTextareaWrap selectionTextareaWrap--full">
+                <textarea
+                  id="typesAddName"
+                  class="selectionNativeTextarea"
+                  placeholder="Заполните"
+                ></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="selectionModalFooter">
+          <button
+            class="selectionBtn selectionBtnCancel"
+            type="button"
+            data-modal-close
+          >
+            Отмена
+          </button>
+          <button id="typesAddOkBtn" class="selectionBtn selectionBtnOk" type="button">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно: История прохождения / Добавить -->
+    <div
+      id="historyAddModal"
+      class="selectionModal isHidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="(ЕК)Картотека медосмотров (история прохождения): Добавление"
+    >
+      <div class="selectionModalCard">
+        <div class="selectionModalHeader">
+          <div class="selectionModalTitle">
+            (ЕК)Картотека медосмотров
+            <span class="tableVolumeBadge">(история прохождения): Добавление</span>
+          </div>
+          <button
+            class="selectionModalCloseBtn"
+            type="button"
+            aria-label="Закрыть"
+            data-modal-close
+          >
+            <img class="selectionModalCloseIcon" src="./assets/icons/x.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="selectionModalBody">
+          <form id="historyAddForm">
+            <div class="selectionColumnField">
+              <label class="selectionLabel" for="historyInspectionType">Тип медосмотра:</label>
+              <div class="selectionInput selectionInput--full selectionInput--withEllipsis">
+                <input
+                  id="historyInspectionType"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать"
+                  readonly
+                />
+                <button
+                  id="historyTypeOpenBtn"
+                  class="selectionInputActionBtn"
+                  type="button"
+                  aria-label="Открыть словарь типов медосмотра"
+                >
+                  <img class="selectionInputIcon" src="./assets/icons/Overflow.svg" alt="" />
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="selectionModalFooter">
+          <button
+            class="selectionBtn selectionBtnCancel"
+            type="button"
+            data-modal-close
+          >
+            Отмена
+          </button>
+          <button
+            id="historyAddOkBtn"
+            class="selectionBtn selectionBtnOk"
+            type="button"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно: История прохождения (таблица 3) / Добавление -->
+    <div
+      id="historyAdd3Modal"
+      class="selectionModal isHidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="(ЕК)Картотека медосмотров: История прохождения: добавить"
+    >
+      <div class="selectionModalCard">
+        <div class="selectionModalHeader">
+          <div class="selectionModalTitle">
+            (ЕК)Картотека медосмотров
+            <span class="tableVolumeBadge">История прохождения: добавить</span>
+          </div>
+          <button
+            class="selectionModalCloseBtn"
+            type="button"
+            aria-label="Закрыть"
+            data-modal-close
+          >
+            <img class="selectionModalCloseIcon" src="./assets/icons/x.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="selectionModalBody">
+          <form id="historyAdd3Form">
+            <div class="selectionModalGrid">
+              <label class="selectionLabel" for="historyAdd3Date">
+                Дата прививки/Дата осмотра:
+              </label>
+              <div class="selectionInput selectionInput--full selectionInput--withIcon">
+                <input
+                  id="historyAdd3Date"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать дату"
+                  readonly
+                />
+                <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+              </div>
+
+              <label class="selectionLabel" for="historyAdd3DateTo">Действителен до:</label>
+              <div class="selectionInput selectionInput--full selectionInput--withIcon">
+                <input
+                  id="historyAdd3DateTo"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать дату"
+                  readonly
+                />
+                <img class="selectionInputIcon" src="./assets/icons/Calendar.svg" alt="" />
+              </div>
+
+              <label class="selectionLabel" for="historyAdd3Note">Примечание:</label>
+              <div class="selectionTextareaWrap selectionTextareaWrap--full">
+                <textarea
+                  id="historyAdd3Note"
+                  class="selectionNativeTextarea"
+                  placeholder="Заполните"
+                ></textarea>
+              </div>
+
+              <label class="selectionLabel" for="historyAdd3InspectionType">Тип медосмотра:</label>
+              <div class="selectionInput selectionInput--full selectionInput--withEllipsis">
+                <input
+                  id="historyAdd3InspectionType"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать"
+                  readonly
+                />
+                <button
+                  id="historyAdd3TypeOpenBtn"
+                  class="selectionInputActionBtn"
+                  type="button"
+                  aria-label="Открыть словарь типов медосмотра"
+                >
+                  <img class="selectionInputIcon" src="./assets/icons/Overflow.svg" alt="" />
+                </button>
+              </div>
+
+              <label class="selectionLabel" for="historyAdd3VaccineType">Виды прививок</label>
+              <div class="selectionInput selectionInput--full selectionInput--withEllipsis selectionInput--withIcon">
+                <input
+                  id="historyAdd3VaccineType"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Выбрать"
+                  readonly
+                />
+                <button
+                  id="historyAdd3VaccineTypeOpenBtn"
+                  class="selectionInputActionBtn"
+                  type="button"
+                  aria-label="Открыть словарь видов прививок"
+                >
+                  <img class="selectionInputIcon" src="./assets/icons/Overflow.svg" alt="" />
+                </button>
+              </div>
+
+              <label class="selectionLabel" for="historyAdd3Series">Серия:</label>
+              <div class="selectionInput selectionInput--full">
+                <input
+                  id="historyAdd3Series"
+                  class="selectionNativeInput"
+                  type="text"
+                  placeholder="Заполните"
+                />
+              </div>
+
+              <label class="selectionLabel" for="historyAdd3Result">Результат:</label>
+              <div class="selectionTextareaWrap selectionTextareaWrap--full">
+                <textarea
+                  id="historyAdd3Result"
+                  class="selectionNativeTextarea"
+                  placeholder="Заполните"
+                ></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="selectionModalFooter">
+          <button
+            class="selectionBtn selectionBtnCancel"
+            type="button"
+            data-modal-close
+          >
+            Отмена
+          </button>
+          <button
+            id="historyAdd3OkBtn"
+            class="selectionBtn selectionBtnOk"
+            type="button"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно: Словарь типов медосмотра -->
+    <div
+      id="historyTypeDictModal"
+      class="selectionModal isHidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="(ЕК)Тип медосмотра"
+    >
+      <div class="selectionModalCard">
+        <div class="selectionModalHeader">
+          <div class="selectionModalTitle">(ЕК)Тип медосмотра</div>
+          <button
+            class="selectionModalCloseBtn"
+            type="button"
+            aria-label="Закрыть"
+            data-modal-close
+          >
+            <img class="selectionModalCloseIcon" src="./assets/icons/x.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="selectionModalBody">
+          <div class="historyTypeDictLayout">
+            <div class="historyTypeDictCatalog">
+              <div class="historyTypeDictCatalogTitle">Каталоги</div>
+              <button
+                id="historyTypeCatalogRootBtn"
+                class="historyTypeCatalogRow historyTypeCatalogRow--root"
+                type="button"
+                aria-expanded="false"
+              >
+                <img class="historyTypeCatalogCaret" src="./assets/icons/Caret_Down_MD.svg" alt="" />
+                <img class="historyTypeCatalogFolder" src="./assets/icons/folder.svg" alt="" />
+                <span>(ЕК)Типы медосмотров</span>
+              </button>
+
+              <div id="historyTypeCatalogSub" class="historyTypeCatalogSub isHidden">
+                <!-- data-filter = data-group строк (TYPES_KEY_TO_MODAL_GROUP): Профосмотр ↔ types_pretrip → vaccination; Вакцинация ↔ types_vaccination → pretrip -->
+                <button class="historyTypeCatalogRow historyTypeCatalogRow--leaf" type="button" data-filter="vaccination">
+                  <label class="chk">
+                    <input class="chkInput historyTypeCatalogChk" type="checkbox" />
+                    <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                    <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                  </label>
+                  <img class="historyTypeCatalogFolder" src="./assets/icons/folder.svg" alt="" />
+                  <span>Профосмотр</span>
+                </button>
+
+                <button class="historyTypeCatalogRow historyTypeCatalogRow--leaf" type="button" data-filter="pretrip">
+                  <label class="chk">
+                    <input class="chkInput historyTypeCatalogChk" type="checkbox" />
+                    <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                    <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                  </label>
+                  <img class="historyTypeCatalogFolder" src="./assets/icons/folder.svg" alt="" />
+                  <span>Вакцинация</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="historyTypeDictTablePane">
+              <div class="reasonDictTableWrap">
+                <div class="reasonDictTableScroll">
+                  <table class="gridTable reasonDictTable">
+                    <thead>
+                      <tr>
+                        <th class="colCheck">
+                          <label class="chk">
+                            <input
+                              id="historyTypeDictSelectAll"
+                              class="chkInput"
+                              type="checkbox"
+                              aria-label="Выбрать все типы"
+                            />
+                            <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                            <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                          </label>
+                        </th>
+                        <th>Мнемокод</th>
+                        <th>Наименование</th>
+                      </tr>
+                    </thead>
+                    <tbody id="historyTypeDictBody">
+                      <tr class="historyTypePlaceholderRow">
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                            <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr class="historyTypePlaceholderRow">
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                            <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr class="historyTypePlaceholderRow">
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                            <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr class="historyTypePlaceholderRow">
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                            <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr class="historyTypePlaceholderRow">
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                            <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr class="historyTypePlaceholderRow">
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                            <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      <tr class="historyTypePlaceholderRow">
+                        <td>
+                          <label class="chk">
+                            <input class="chkInput" type="checkbox" />
+                            <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                            <img class="chkIcon chkOn" src="./assets/icons/Checkbox%20selected.svg" alt="" />
+                          </label>
+                        </td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="selectionModalFooter">
+          <button
+            class="selectionBtn selectionBtnCancel"
+            type="button"
+            data-modal-close
+          >
+            Отмена
+          </button>
+          <button
+            id="historyTypeDictOkBtn"
+            class="selectionBtn selectionBtnOk"
+            type="button"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно: (ЕК)Виды прививок -->
+    <div
+      id="historyVaccineKindDictModal"
+      class="selectionModal isHidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="(ЕК)Виды прививок"
+    >
+      <div class="selectionModalCard">
+        <div class="selectionModalHeader">
+          <div class="selectionModalTitle">(ЕК)Виды прививок</div>
+          <button
+            class="selectionModalCloseBtn"
+            type="button"
+            aria-label="Закрыть"
+            data-modal-close
+          >
+            <img class="selectionModalCloseIcon" src="./assets/icons/x.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="selectionModalBody">
+          <div class="historyTypeDictLayout">
+            <div class="historyTypeDictTablePane">
+              <div class="reasonDictTableWrap">
+                <div class="reasonDictTableScroll">
+                  <table class="gridTable reasonDictTable">
+                    <thead>
+                      <tr>
+                        <th class="colCheck">
+                          <label class="chk">
+                            <input
+                              id="historyVaccineKindDictSelectAll"
+                              class="chkInput"
+                              type="checkbox"
+                              aria-label="Выбрать все"
+                            />
+                            <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </th>
+                        <th>Мнемокод</th>
+                        <th>Наименование</th>
+                      </tr>
+                    </thead>
+                    <!-- Строки из VACCINE_KINDS_DICT_DATA при открытии (app.js) -->
+                    <tbody id="historyVaccineKindDictBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="selectionModalFooter">
+          <button
+            class="selectionBtn selectionBtnCancel"
+            type="button"
+            data-modal-close
+          >
+            Отмена
+          </button>
+          <button
+            id="historyVaccineKindDictOkBtn"
+            class="selectionBtn selectionBtnOk"
+            type="button"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно: словарь должностей (отбор, таблица 1) -->
+    <div
+      id="selectionPositionDictModal"
+      class="selectionModal isHidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Должности"
+    >
+      <div class="selectionModalCard">
+        <div class="selectionModalHeader">
+          <div class="selectionModalTitle">Должности</div>
+          <button
+            class="selectionModalCloseBtn"
+            type="button"
+            aria-label="Закрыть"
+            data-modal-close
+          >
+            <img class="selectionModalCloseIcon" src="./assets/icons/x.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="selectionModalBody">
+          <div class="historyTypeDictLayout">
+            <div class="historyTypeDictTablePane">
+              <div class="reasonDictTableWrap">
+                <div class="reasonDictTableScroll">
+                  <table class="gridTable reasonDictTable">
+                    <thead>
+                      <tr>
+                        <th class="colCheck">
+                          <label class="chk">
+                            <input
+                              id="selectionPositionDictSelectAll"
+                              class="chkInput"
+                              type="checkbox"
+                              aria-label="Выбрать все"
+                            />
+                            <img class="chkIcon chkOff" src="./assets/icons/Checkbox.svg" alt="" />
+                            <img
+                              class="chkIcon chkOn"
+                              src="./assets/icons/Checkbox%20selected.svg"
+                              alt=""
+                            />
+                          </label>
+                        </th>
+                        <th>Мнемокод</th>
+                        <th>Наименование</th>
+                      </tr>
+                    </thead>
+                    <tbody id="selectionPositionDictBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="selectionModalFooter">
+          <button class="selectionBtn selectionBtnCancel" type="button" data-modal-close>Отмена</button>
+          <button id="selectionPositionDictOkBtn" class="selectionBtn selectionBtnOk" type="button">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Адрес API (Node + Express в папке backend/). См. backend/README.md
+      window.MEDOSMOTR_API_BASE = 'http://localhost:3000';
+      // Раскомментируйте, чтобы не обращаться к API (только встроенные демо-данные):
+      // window.MEDOSMOTR_USE_API = false;
+    </script>
+    <script src="./app.js"></script>
+  </body>
+</html>
